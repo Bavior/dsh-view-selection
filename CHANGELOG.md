@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — 2026-12-29
+
+- Widen `engines.dsh` to `^0.3.0-rc.3 || ^0.4.0-rc.2` so the bundle installs on
+  DSH 0.4.0-rc.2 as well. No breaking change from 0.3.0-rc.3 to 0.4.0-rc.2 in
+  the official upgrade guides touches the APIs this plugin uses (Client slot
+  registration, locale dictionary, Host webServer route, module loader).
+  Verified on DSH 0.3.0-rc.3; 0.4 install/runtime was not yet exercised on a
+  real 0.4 instance.
+
 ## 1.0.0 — 2026-12-29
 
 First public release as `dsh-view-selection`.
