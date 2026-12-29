@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 — 2026-12-29
+
+- Lower the DSH 0.4 prerelease floor from `0.4.0-rc.2` to `0.4.0-rc.1`:
+  `engines.dsh` is now `^0.3.0-rc.3 || ^0.4.0-rc.1`. The Design Style Picker
+  is confirmed working on DSH 0.4.0-rc.1, so the narrower range was rejecting
+  a version that already runs the plugin. Existing DSH 0.3.0-rc.3 support is
+  retained. No runtime code changed.
+
 ## 1.0.1 — 2026-12-29
 
 - Widen `engines.dsh` to `^0.3.0-rc.3 || ^0.4.0-rc.2` so the bundle installs on

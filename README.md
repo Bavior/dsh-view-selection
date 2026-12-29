@@ -28,10 +28,10 @@ style's `DESIGN.md` tokens. It is a style preview, not a screenshot of the DSH U
 
 ## Requirements & installation
 
-- DSH runtime `0.3.0-rc.3` or later 0.3.x, or `0.4.0-rc.2` or later 0.4.x
-  (`engines.dsh: ^0.3.0-rc.3 || ^0.4.0-rc.2`). Running on DSH `0.3.0-rc.3`
-  (DSH NEXT 2.0.29-next); the 0.4 surface was checked against the official
-  `0.3.0-rc.3 → 0.4.0-rc.2` upgrade guides.
+- DSH runtime `0.3.0-rc.3` or later 0.3.x, or `0.4.0-rc.1` or later 0.4.x
+  (`engines.dsh: ^0.3.0-rc.3 || ^0.4.0-rc.1`). Running on DSH `0.3.0-rc.3`
+  (DSH NEXT 2.0.29-next) and DSH `0.4.0-rc.1`; the 0.4 surface was also checked
+  against the official `0.3.0-rc.3 → 0.4.0-rc.2` upgrade guides.
 - No build step and no runtime npm dependencies.
 
 Install from GitHub (pure source install):
