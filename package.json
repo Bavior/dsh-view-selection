@@ -1,0 +1,65 @@
+{
+  "name": "dsh-view-selection",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness design style picker: browse 134 design styles from VoltAgent/awesome-design-md, preview each style, and copy or download its DESIGN.md file.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Bavior",
+  "homepage": "https://github.com/Bavior/dsh-view-selection#readme",
+  "bugs": {
+    "url": "https://github.com/Bavior/dsh-view-selection/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bavior/dsh-view-selection.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "design-md",
+    "design-system",
+    "awesome-design-md",
+    "ui"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "previews",
+    "icon.svg",
+    "assets",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "NOTICE.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

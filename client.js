@@ -1,0 +1,893 @@
+window.__ModuleLoader__.load({
+  id: 'dsh-view-selection',
+  factory(require) {
+    const React = require('react');
+    const h = React.createElement;
+
+    const NS = 'design-style-picker';
+    const PACKAGE_NAME = 'dsh-view-selection';
+    const PANEL_ID = PACKAGE_NAME + ':design-style-picker';
+    const RAW_BASE = 'https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/';
+
+    /** Category order and localized labels. The Chinese labels match the source README. */
+    const STYLE_CATEGORIES = [
+      { key: 'ai', zh: 'AI 与 LLM', en: 'AI & LLM' },
+      { key: 'dev', zh: '开发者工具与 IDE', en: 'Developer Tools & IDE' },
+      { key: 'backend', zh: '后端、数据库与 DevOps', en: 'Backend, Databases & DevOps' },
+      { key: 'saas', zh: '效率与 SaaS', en: 'Productivity & SaaS' },
+      { key: 'design', zh: '设计与创意工具', en: 'Design & Creative Tools' },
+      { key: 'fintech', zh: '金融科技与加密', en: 'Fintech & Crypto' },
+      { key: 'ecommerce', zh: '电商与零售', en: 'E-commerce & Retail' },
+      { key: 'media', zh: '媒体与消费科技', en: 'Media & Consumer Tech' },
+      { key: 'enterprise', zh: '企业与咨询', en: 'Enterprise & Consulting' },
+      { key: 'auto', zh: '汽车', en: 'Automotive' },
+      { key: 'retro', zh: '复古网页', en: 'Retro Web' },
+      { key: 'other', zh: '其他', en: 'Other' },
+    ];
+
+    /**
+     * All 134 styles from VoltAgent/awesome-design-md (branch main), in README order.
+     * Tuple shape: [categoryKey, displayName, slug, description].
+     */
+    const RAW_STYLES = [
+      // AI 与 LLM (23)
+      ['ai', 'Anthropic', 'anthropic', 'AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills'],
+      ['ai', 'Character.AI', 'character', 'AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card'],
+      ['ai', 'Claude', 'claude', "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout"],
+      ['ai', 'Cohere', 'cohere', 'Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic'],
+      ['ai', 'DeepSeek', 'deepseek', 'Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines'],
+      ['ai', 'ElevenLabs', 'elevenlabs', 'AI voice platform. Dark cinematic UI, audio-waveform aesthetics'],
+      ['ai', 'Gemini', 'gemini', "Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow"],
+      ['ai', 'Hugging Face', 'huggingface', 'AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names'],
+      ['ai', 'Jobright', 'jobright', 'AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines'],
+      ['ai', 'LangChain', 'langchain', 'Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice'],
+      ['ai', 'Midjourney', 'midjourney', 'AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell'],
+      ['ai', 'Minimax', 'minimax', 'AI model provider. Bold dark interface with neon accents'],
+      ['ai', 'Mistral AI', 'mistral.ai', 'Open-weight LLM provider. French-engineered minimalism, purple-toned'],
+      ['ai', 'Ollama', 'ollama', 'Run LLMs locally. Terminal-first, monochrome simplicity'],
+      ['ai', 'OpenAI', 'openai', 'AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery'],
+      ['ai', 'OpenCode AI', 'opencode.ai', 'AI coding platform. Developer-centric dark theme'],
+      ['ai', 'Perplexity', 'perplexity', 'AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills'],
+      ['ai', 'Replicate', 'replicate', 'Run ML models via API. Clean white canvas, code-forward'],
+      ['ai', 'Runway', 'runwayml', 'AI creative-tools platform with an editorial film-festival aesthetic: cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs'],
+      ['ai', 'Together AI', 'together.ai', 'Open-source AI infrastructure. Technical, blueprint-style design'],
+      ['ai', 'v0', 'v0', 'AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines'],
+      ['ai', 'VoltAgent', 'voltagent', 'AI agent framework. Void-black canvas, emerald accent, terminal-native'],
+      ['ai', 'xAI', 'x.ai', "Elon Musk's AI lab. Stark monochrome, futuristic minimalism"],
+
+      // 开发者工具与 IDE (18)
+      ['dev', 'Bitbucket', 'bitbucket', 'Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands'],
+      ['dev', 'Cursor', 'cursor', 'AI-first code editor. Sleek dark interface, gradient accents'],
+      ['dev', 'Expo', 'expo', 'React Native platform. Dark theme, tight letter-spacing, code-centric'],
+      ['dev', 'GitHub', 'github', 'Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines'],
+      ['dev', 'GitLab', 'gitlab', 'DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents'],
+      ['dev', 'Jenkins', 'jenkins', 'Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer'],
+      ['dev', 'Lovable', 'lovable', 'AI full-stack builder. Playful gradients, friendly dev aesthetic'],
+      ['dev', 'Nuxt', 'nuxt', 'Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent'],
+      ['dev', 'Raycast', 'raycast', 'Productivity launcher. Sleek dark chrome, vibrant gradient accents'],
+      ['dev', 'Replit', 'replit', 'AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles'],
+      ['dev', 'Retool', 'retool', 'Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids'],
+      ['dev', 'Storybook', 'storybook', 'UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages'],
+      ['dev', 'Superhuman', 'superhuman', 'Fast email client. Premium dark UI, keyboard-first, purple glow'],
+      ['dev', 'Svelte', 'svelte', 'Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages'],
+      ['dev', 'Tailwind CSS', 'tailwindcss', 'Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines'],
+      ['dev', 'Vercel', 'vercel', 'Frontend deployment platform. Black and white precision, Geist font'],
+      ['dev', 'Vite', 'vite', 'Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture'],
+      ['dev', 'Warp', 'warp', 'Modern terminal. Dark IDE-like interface, block-based command UI'],
+
+      // 后端、数据库与 DevOps (18)
+      ['backend', 'Algolia', 'algolia', 'Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs'],
+      ['backend', 'CircleCI', 'circleci', 'CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines'],
+      ['backend', 'ClickHouse', 'clickhouse', 'Fast analytics database. Yellow-accented, technical documentation style'],
+      ['backend', 'Composio', 'composio', 'Tool integration platform. Modern dark with colorful integration icons'],
+      ['backend', 'Databricks', 'databricks', 'Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono'],
+      ['backend', 'Docker', 'docker', 'Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type'],
+      ['backend', 'HashiCorp', 'hashicorp', 'Infrastructure automation. Enterprise-clean, black and white'],
+      ['backend', 'Mixpanel', 'mixpanel', 'Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow'],
+      ['backend', 'MongoDB', 'mongodb', 'Document database. Green leaf branding, developer documentation focus'],
+      ['backend', 'Netlify', 'netlify', 'Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill'],
+      ['backend', 'Oracle', 'oracle', 'Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark'],
+      ['backend', 'PlanetScale', 'planetscale', 'Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams'],
+      ['backend', 'PostHog', 'posthog', 'Product analytics. Playful hedgehog branding, developer-friendly dark UI'],
+      ['backend', 'Prisma', 'prisma', 'TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display'],
+      ['backend', 'Sanity', 'sanity', 'Headless content platform with a dark-first editorial marketing surface: 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA'],
+      ['backend', 'Sentry', 'sentry', 'Error monitoring. Dark dashboard, data-dense, pink-purple accent'],
+      ['backend', 'Snowflake', 'snowflake', 'Data cloud. White and cool-grey bands, one sky-blue action color, heavy Texta display type'],
+      ['backend', 'Supabase', 'supabase', 'Open-source Firebase alternative. Dark emerald theme, code-first'],
+
+      // 效率与 SaaS (15)
+      ['saas', 'Arc', 'arc', 'Web browser. Single-page farewell letter, handwritten signature band, soft Exposure serif'],
+      ['saas', 'Basecamp', 'basecamp', 'Project management. Document-like pages on rotating pastel canvases, yellow marker highlights'],
+      ['saas', 'Cal.com', 'cal', 'Open-source scheduling. Clean neutral UI, developer-oriented simplicity'],
+      ['saas', 'Gamma', 'gamma', 'AI presentations. Starry navy night to bright sky gradients, rounded ES Build display type'],
+      ['saas', 'GitBook', 'gitbook', 'Documentation platform. Paper-white pages, warm near-black pills, hot-orange headline highlight'],
+      ['saas', 'Intercom', 'intercom', 'Customer messaging. Friendly blue palette, conversational UI patterns'],
+      ['saas', 'Linear', 'linear.app', 'Project management for engineers. Ultra-minimal, precise, purple accent'],
+      ['saas', 'Loom', 'loom', 'Async video messaging. Crisp white paper, confident cobalt blue, pillowy rounded surfaces'],
+      ['saas', 'Mintlify', 'mintlify', 'Documentation platform. Clean, green-accented, reading-optimized'],
+      ['saas', 'monday.com', 'monday', 'Work OS. Heavy Poppins display, electric-indigo CTA, multi-status accent palette'],
+      ['saas', 'Notion', 'notion', 'All-in-one workspace. Warm minimalism, serif headings, soft surfaces'],
+      ['saas', 'Resend', 'resend', 'Email API for developers. Minimal dark theme, monospace accents'],
+      ['saas', 'SAP', 'sap', 'Enterprise business software. White canvas, flat blue bands, application-frame chrome'],
+      ['saas', 'Todoist', 'todoist', 'Task manager. Warm off-white page, Graphik headlines, single tactile red action'],
+      ['saas', 'Zapier', 'zapier', 'Automation platform. Warm orange, friendly illustration-driven'],
+
+      // 设计与创意工具 (8)
+      ['design', 'Airtable', 'airtable', 'Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic'],
+      ['design', 'Clay', 'clay', 'Creative agency. Organic shapes, soft gradients, art-directed layout'],
+      ['design', 'Dribbble', 'dribbble', 'Designer showcase and hiring. Gallery-first white pages, Mona Sans, near-black pills, pink accents'],
+      ['design', 'Figma', 'figma', 'Collaborative design tool. Vibrant multi-color, playful yet professional'],
+      ['design', 'Framer', 'framer', 'Website builder. Bold black and blue, motion-first, design-forward'],
+      ['design', 'Miro', 'miro', 'Visual collaboration. Bright yellow accent, infinite canvas aesthetic'],
+      ['design', 'Sketch', 'sketch', 'Mac design tool. Reckless serif over Inter, soft grey canvases, glossy black pills with pastel halos'],
+      ['design', 'Webflow', 'webflow', 'Visual web builder. Blue-accented, polished marketing site aesthetic'],
+
+      // 金融科技与加密 (13)
+      ['fintech', 'Binance', 'binance', 'Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency'],
+      ['fintech', 'Chase', 'chase', 'Consumer banking. Saturated Chase Blue, separate account-opening green, Open Sans throughout'],
+      ['fintech', 'Coinbase', 'coinbase', 'Crypto exchange. Clean blue identity, trust-focused, institutional feel'],
+      ['fintech', 'Kraken', 'kraken', 'Crypto trading platform. Purple-accented dark UI, data-dense dashboards'],
+      ['fintech', 'Mastercard', 'mastercard', 'Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth'],
+      ['fintech', 'Mercury', 'mercury', 'Startup banking platform. Ink-violet night world, indigo action pill, light custom sans'],
+      ['fintech', 'NerdWallet', 'nerdwallet', 'Personal finance comparison platform. Deep spruce green, mint washes, near-square corners'],
+      ['fintech', 'PayPal', 'paypal', 'Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments'],
+      ['fintech', 'Ramp', 'ramp', 'Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary'],
+      ['fintech', 'Revolut', 'revolut', 'Digital banking. Sleek dark interface, gradient cards, fintech precision'],
+      ['fintech', 'Square', 'squareup', 'Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs'],
+      ['fintech', 'Stripe', 'stripe', 'Payment infrastructure. Signature purple gradients, weight-300 elegance'],
+      ['fintech', 'Wise', 'wise', 'International money transfer. Bright green accent, friendly and clear'],
+
+      // 电商与零售 (7)
+      ['ecommerce', 'Airbnb', 'airbnb', 'Travel marketplace. Warm coral accent, photography-driven, rounded UI'],
+      ['ecommerce', 'Meta', 'meta', 'Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs'],
+      ['ecommerce', 'mydealz', 'mydealz', 'German deals community. Dense white-card feed, hot and cold voting pill, brand green'],
+      ['ecommerce', 'Nike', 'nike', 'Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography'],
+      ['ecommerce', 'Saint Laurent', 'ysl', 'Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners'],
+      ['ecommerce', 'Shopify', 'shopify', 'E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type'],
+      ['ecommerce', 'Starbucks', 'starbucks', 'Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography'],
+
+      // 媒体与消费科技 (19)
+      ['media', '1win', '1win', 'Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails'],
+      ['media', 'Al Jazeera', 'aljazeera', 'Global news network. Flat white paper, dense Roboto headlines, orange signature and live red'],
+      ['media', 'Apple', 'apple', 'Consumer electronics. Premium white space, SF Pro, cinematic imagery'],
+      ['media', 'DJI', 'dji', 'Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans'],
+      ['media', 'Ghost', 'ghost', 'Open-source publishing. Bold Inter, white, slate and navy bands, small black 6px buttons'],
+      ['media', 'HP', 'hp', 'PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations'],
+      ['media', 'IBM', 'ibm', 'Enterprise technology. Carbon design system, structured blue palette'],
+      ['media', 'NVIDIA', 'nvidia', 'GPU computing. Green-black energy, technical power aesthetic'],
+      ['media', 'Oura', 'oura', 'Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents'],
+      ['media', 'Pinterest', 'pinterest', 'Visual discovery platform. Red accent, masonry grid, image-first'],
+      ['media', 'PlayStation', 'playstation', 'Gaming console retail. Three-surface channel layout, cyan hover-scale interaction'],
+      ['media', 'SpaceX', 'spacex', 'Space technology. Stark black and white, full-bleed imagery, futuristic'],
+      ['media', 'Spotify', 'spotify', 'Music streaming. Vibrant green on dark, bold type, album-art-driven'],
+      ['media', 'Suno', 'suno', 'AI music creation. Near-black listening room, ivory pill buttons, Editorial New serif'],
+      ['media', 'The Verge', 'theverge', 'Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type'],
+      ['media', 'Threads', 'threads', 'Social app by Meta. Monochrome content-first shell, black pill buttons, hairline post rows'],
+      ['media', 'Uber', 'uber', 'Mobility platform. Bold black and white, tight type, urban energy'],
+      ['media', 'Vodafone', 'vodafone', 'Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands'],
+      ['media', 'WIRED', 'wired', 'Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links'],
+
+      // 企业与咨询 (3)
+      ['enterprise', 'Deloitte', 'deloitte', 'Global consultancy. Charcoal navigation, photographic hero scrims, decisive teal accent'],
+      ['enterprise', 'McKinsey', 'mckinsey', 'Management consulting. Light oversized headlines, full-bleed photography, zero-radius corners'],
+      ['enterprise', 'Palantir', 'palantir', 'Data and defense software. Stark dark industrial system, technical monospace details'],
+
+      // 汽车 (7)
+      ['auto', 'BMW', 'bmw', 'Luxury automotive. Dark premium surfaces, precise German engineering aesthetic'],
+      ['auto', 'BMW M', 'bmw-m', 'Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout'],
+      ['auto', 'Bugatti', 'bugatti', 'Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type'],
+      ['auto', 'Ferrari', 'ferrari', 'Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness'],
+      ['auto', 'Lamborghini', 'lamborghini', 'Luxury hypercar. True black cathedral, gold accent, LamboType custom Neo-Grotesk'],
+      ['auto', 'Renault', 'renault', 'French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons'],
+      ['auto', 'Tesla', 'tesla', 'Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans'],
+
+      // 复古网页 (2)
+      ['retro', 'Dell (1996)', 'dell-1996', 'Catalog-era enterprise web. Literal black page frame, flat color-block ribbon cards, chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers'],
+      ['retro', 'Nintendo.com (2001)', 'nintendo-2001', 'Y2K console chrome web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble'],
+
+      // 其他 (1)
+      ['other', 'Slack', 'slack', 'README 未提供简介（仓库目录中存在 design-md/slack/DESIGN.md）'],
+    ];
+
+    const STYLE_LIST = RAW_STYLES.map(([category, name, slug, description]) => Object.freeze({
+      category,
+      name,
+      slug,
+      description,
+      url: RAW_BASE + slug + '/DESIGN.md',
+    }));
+    const STYLE_BY_SLUG = Object.create(null);
+    const CATEGORY_BY_KEY = Object.create(null);
+    const CATEGORY_COUNTS = Object.create(null);
+    for (const style of STYLE_LIST) STYLE_BY_SLUG[style.slug] = style;
+    for (const category of STYLE_CATEGORIES) {
+      CATEGORY_BY_KEY[category.key] = category;
+      CATEGORY_COUNTS[category.key] = 0;
+    }
+    for (const style of STYLE_LIST) CATEGORY_COUNTS[style.category] += 1;
+
+    const DICT = {
+      en: {
+        'panel.label': 'Design Style Picker',
+        'title': 'Design Style Picker',
+        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, and grab the DESIGN.md file.',
+        'searchPlaceholder': 'Search styles, slugs, or traits…',
+        'searchLabel': 'Search design styles',
+        'clearSearch': 'Clear search',
+        'categoriesLabel': 'Style categories',
+        'all': 'All',
+        'groupCount': '{count} styles',
+        'results': '{count} matching styles',
+        'about': 'About',
+        'rawLink': 'DESIGN.md raw link',
+        'copyLink': 'Copy link',
+        'copied': 'Copied',
+        'copyFailed': 'Copy failed',
+        'download': 'Download DESIGN.md',
+        'downloading': 'Downloading…',
+        'downloaded': 'Downloaded',
+        'downloadFailed': 'Could not download the file directly. Open the raw link above in a new tab and save it manually.',
+        'previewAlt': 'Design style preview for {name}',
+        'previewFailed': 'Preview unavailable for this style.',
+        'empty.title': 'Pick a style',
+        'empty.body': 'Click any style card to see its description and get its DESIGN.md raw link, then copy or download the file.',
+        'emptySearch.title': 'No matching styles',
+        'emptySearch.body': 'Try a different keyword or category.',
+        'detailRegion': 'Style details',
+      },
+      zh: {
+        'panel.label': '设计风格挑选器',
+        'title': '设计风格挑选器',
+        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，并获取对应的 DESIGN.md 文件。',
+        'searchPlaceholder': '搜索风格、slug 或特征…',
+        'searchLabel': '搜索设计风格',
+        'clearSearch': '清除搜索',
+        'categoriesLabel': '风格分类',
+        'all': '全部',
+        'groupCount': '{count} 个风格',
+        'results': '找到 {count} 个匹配风格',
+        'about': '简介',
+        'rawLink': 'DESIGN.md 原始链接',
+        'copyLink': '复制链接',
+        'copied': '已复制',
+        'copyFailed': '复制失败',
+        'download': '下载 DESIGN.md',
+        'downloading': '下载中…',
+        'downloaded': '已开始下载',
+        'downloadFailed': '无法直接下载。请点击上方原始链接，在新标签页中打开后手动保存。',
+        'previewAlt': '{name} 的设计风格预览图',
+        'previewFailed': '该风格暂无可用预览图。',
+        'empty.title': '选择一个风格',
+        'empty.body': '点击任意风格卡片查看简介并获取对应 DESIGN.md 的原始文件链接，然后复制或下载。',
+        'emptySearch.title': '没有匹配的风格',
+        'emptySearch.body': '试试其他关键词或分类。',
+        'detailRegion': '风格详情',
+      },
+    };
+
+    let activeSidebarLocale = '';
+
+    function detectLanguage() {
+      const documentLanguage = typeof document !== 'undefined' ? String(document.documentElement && document.documentElement.lang || '') : '';
+      const browserLanguage = typeof navigator !== 'undefined' ? String(navigator.language || '') : '';
+      const candidate = String(activeSidebarLocale || documentLanguage || browserLanguage);
+      return candidate.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    }
+
+    function makeTranslator(language) {
+      const dictionary = DICT[language] || DICT.en;
+      return function translate(key, values) {
+        const params = values || {};
+        let value = dictionary[key];
+        if (value === undefined) value = DICT.en[key];
+        if (value === undefined) value = key;
+        return String(value).replace(/\{(\w+)\}/g, function replacePlaceholder(match, name) {
+          return params[name] === undefined ? match : String(params[name]);
+        });
+      };
+    }
+
+    function useActiveLanguage(locale) {
+      const subscribe = React.useCallback(function subscribeLocale(onChange) {
+        try {
+          if (!locale || typeof locale.subscribe !== 'function') return function noop() {};
+          const unsubscribe = locale.subscribe(onChange);
+          return function cleanup() {
+            if (typeof unsubscribe === 'function') unsubscribe();
+          };
+        } catch (error) {
+          return function noop() {};
+        }
+      }, [locale]);
+
+      const getSnapshot = React.useCallback(function readSnapshot() {
+        try {
+          if (locale) {
+            const snapshot = typeof locale.getSnapshot === 'function'
+              ? locale.getSnapshot()
+              : typeof locale.getLocale === 'function' ? locale.getLocale() : null;
+            let active = '';
+            if (snapshot && typeof snapshot === 'object') active = snapshot.active || snapshot.locale || snapshot.language || '';
+            else if (typeof snapshot === 'string') active = snapshot;
+            if (active) return String(active);
+          }
+        } catch (error) {}
+        if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
+          return String(document.documentElement.lang);
+        }
+        if (typeof navigator !== 'undefined' && navigator.language) return String(navigator.language);
+        return 'en';
+      }, [locale]);
+
+      const current = React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+      return String(current || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    }
+
+    async function copyText(text) {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (error) {}
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.top = '-1000px';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        const copied = document.execCommand('copy');
+        helper.remove();
+        return copied;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function categoryLabel(category, language) {
+      if (!category) return '';
+      return language === 'zh' ? category.zh : category.en;
+    }
+
+    function styleInitial(name) {
+      const trimmed = String(name || '').trim();
+      return trimmed ? trimmed.slice(0, 1).toUpperCase() : '?';
+    }
+
+    function iconProps(size, strokeWidth) {
+      return {
+        width: size,
+        height: size,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: strokeWidth || 1.7,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': true,
+        focusable: false,
+        style: { display: 'block', flex: 'none' },
+      };
+    }
+
+    function SearchGlyph(props) {
+      const size = (props && props.size) || 15;
+      return h('svg', iconProps(size),
+        h('circle', { cx: 11, cy: 11, r: 7 }),
+        h('path', { d: 'm20 20-3.2-3.2' })
+      );
+    }
+
+    function CloseGlyph(props) {
+      const size = (props && props.size) || 12;
+      return h('svg', iconProps(size, 2),
+        h('path', { d: 'M6 6l12 12M18 6 6 18' })
+      );
+    }
+
+    function CopyGlyph(props) {
+      const size = (props && props.size) || 14;
+      return h('svg', iconProps(size),
+        h('rect', { x: 9, y: 9, width: 11, height: 11, rx: 2.5 }),
+        h('path', { d: 'M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5' })
+      );
+    }
+
+    function DownloadGlyph(props) {
+      const size = (props && props.size) || 14;
+      return h('svg', iconProps(size),
+        h('path', { d: 'M12 3v12' }),
+        h('path', { d: 'm7.5 10.5 4.5 4.5 4.5-4.5' }),
+        h('path', { d: 'M4 19.5h16' })
+      );
+    }
+
+    function PaletteGlyph(props) {
+      const size = (props && props.size) || 24;
+      return h('svg', iconProps(size, 1.6),
+        h('path', { d: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z' }),
+        h('circle', { cx: 7.5, cy: 13.5, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+        h('circle', { cx: 9.8, cy: 9, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+        h('circle', { cx: 14.5, cy: 8.2, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+        h('circle', { cx: 17.4, cy: 11.8, r: 1.15, fill: 'currentColor', stroke: 'none' })
+      );
+    }
+
+    const CSS = `
+.dsp-root, .dsp-root *, .dsp-root *::before, .dsp-root *::after { box-sizing: border-box; }
+.dsp-root {
+  --dsp-bg: var(--dsw-alias-bg-base, #f7f6f2);
+  --dsp-panel: var(--dsw-alias-bg-layer-1, #ffffff);
+  --dsp-panel-2: var(--dsw-alias-bg-layer-2, #f1f0eb);
+  --dsp-fg: var(--dsw-alias-label-primary, #1d1d20);
+  --dsp-muted: var(--dsw-alias-label-secondary, #5f6168);
+  --dsp-faint: var(--dsw-alias-label-tertiary, #8a8c94);
+  --dsp-line: var(--dsw-alias-border-l2, rgba(20, 20, 25, 0.1));
+  --dsp-line-strong: var(--dsw-alias-border-l3, rgba(20, 20, 25, 0.18));
+  --dsp-accent: var(--dsw-alias-brand-primary, #4f66df);
+  --dsp-accent-soft: var(--dsw-alias-appearance-selected-fill, rgba(79, 102, 223, 0.1));
+  --dsp-accent-line: var(--dsw-alias-appearance-selected-border, rgba(79, 102, 223, 0.45));
+  --dsp-hover: var(--dsw-alias-interactive-bg-hover, rgba(20, 20, 25, 0.05));
+  --dsp-on-accent: var(--dsw-alias-label-on-color, #ffffff);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dsp-bg);
+  color: var(--dsp-fg);
+  font-family: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.dsp-header { flex: none; padding: 22px 30px 14px; border-bottom: 1px solid var(--dsp-line); background: linear-gradient(180deg, color-mix(in srgb, var(--dsp-panel-2) 42%, transparent), transparent 78%); }
+.dsp-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.dsp-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1; }
+.dsp-eyebrow-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--dsp-accent); transform: rotate(45deg); }
+.dsp-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.dsp-sub { margin: 7px 0 0; max-width: 66ch; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; }
+.dsp-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-width: 0; }
+.dsp-search { position: relative; flex: 0 1 290px; min-width: 210px; }
+.dsp-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; color: var(--dsp-faint); pointer-events: none; }
+.dsp-search input { width: 100%; height: 34px; padding: 0 32px 0 33px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; font-size: 12.5px; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.dsp-search input::-webkit-search-cancel-button { display: none; }
+.dsp-search input:hover { border-color: var(--dsp-line-strong); }
+.dsp-search input:focus { border-color: var(--dsp-accent-line); box-shadow: 0 0 0 3px var(--dsp-accent-soft); }
+.dsp-search input::placeholder { color: var(--dsp-faint); }
+.dsp-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--dsp-faint); cursor: pointer; }
+.dsp-clear:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
+.dsp-cats { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: thin; }
+.dsp-cat { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dsp-muted); font: inherit; font-size: 12px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.dsp-cat:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
+.dsp-cat.is-active { border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); color: var(--dsp-fg); font-weight: 600; }
+.dsp-cat-count { font-size: 10.5px; font-weight: 500; color: var(--dsp-faint); font-variant-numeric: tabular-nums; }
+.dsp-cat.is-active .dsp-cat-count { color: var(--dsp-muted); }
+.dsp-content { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 22px; padding: 16px 30px 24px; }
+.dsp-list { min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 8px; padding-bottom: 8px; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.dsp-result-note { margin: 0 0 12px; color: var(--dsp-muted); font-size: 12px; }
+.dsp-group { margin-bottom: 22px; }
+.dsp-group:last-child { margin-bottom: 0; }
+.dsp-group-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 4px 0 9px; background: var(--dsp-bg); }
+.dsp-group-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.3; }
+.dsp-group-count { color: var(--dsp-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.dsp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 10px; }
+.dsp-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 102px; padding: 12px 13px 11px; border: 1px solid var(--dsp-line); border-radius: 12px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; text-align: left; cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+.dsp-card:hover { transform: translateY(-1px); border-color: var(--dsp-line-strong); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
+.dsp-card:active { transform: translateY(0); }
+.dsp-card:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
+.dsp-card.is-viewing { border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); box-shadow: inset 0 0 0 1px var(--dsp-accent-line); }
+.dsp-card.is-viewing:hover { box-shadow: inset 0 0 0 1px var(--dsp-accent-line), 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
+.dsp-card-name { max-width: 100%; color: var(--dsp-fg); font-size: 13.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+.dsp-card-slug { max-width: 100%; color: var(--dsp-faint); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.dsp-card-desc { margin-top: 4px; color: var(--dsp-muted); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dsp-detail { position: relative; min-height: 0; overflow-y: auto; padding-right: 2px; overscroll-behavior: contain; }
+.dsp-detail-card { position: sticky; top: 0; padding: 18px 18px 16px; border: 1px solid var(--dsp-line); border-radius: 16px; background: var(--dsp-panel); box-shadow: 0 12px 32px -26px rgba(0, 0, 0, 0.45); }
+.dsp-detail-head { display: flex; align-items: flex-start; gap: 12px; }
+.dsp-preview { margin: 12px 0 2px; border: 1px solid var(--dsp-line); border-radius: 12px; overflow: hidden; background: var(--dsp-panel-2); aspect-ratio: 360 / 236; }
+.dsp-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dsp-preview-fallback { display: flex; align-items: center; justify-content: center; padding: 14px; color: var(--dsp-faint); font-size: 11.5px; line-height: 1.5; text-align: center; }
+.dsp-mark { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--dsp-line); border-radius: 11px; background: var(--dsp-panel-2); color: var(--dsp-accent); font-size: 16px; font-weight: 600; line-height: 1; text-transform: uppercase; }
+.dsp-detail-titles { flex: 1 1 auto; min-width: 0; }
+.dsp-detail-name { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.dsp-detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; }
+.dsp-detail-slug { color: var(--dsp-faint); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.dsp-cat-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: 1px solid var(--dsp-line); border-radius: 999px; background: var(--dsp-panel-2); color: var(--dsp-muted); font-size: 10.5px; line-height: 1; white-space: nowrap; }
+.dsp-section-label { margin: 16px 0 6px; color: var(--dsp-faint); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; }
+.dsp-description { margin: 0; color: var(--dsp-fg); font-size: 13px; line-height: 1.65; }
+.dsp-url { display: block; padding: 9px 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel-2); color: var(--dsp-muted); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; word-break: break-word; text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
+.dsp-url:hover { border-color: var(--dsp-accent-line); color: var(--dsp-accent); }
+.dsp-url:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
+.dsp-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.dsp-action-row { display: flex; gap: 8px; }
+.dsp-action-row .dsp-btn { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+.dsp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+.dsp-btn:hover:not(:disabled) { border-color: var(--dsp-line-strong); background: var(--dsp-hover); }
+.dsp-btn:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
+.dsp-btn:disabled { cursor: default; }
+.dsp-download-error { margin: 0; padding: 9px 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsw-alias-state-error-secondary, rgba(190, 60, 60, 0.1)); color: var(--dsw-alias-state-error-primary, #a33); font-size: 11.5px; line-height: 1.5; }
+.dsp-detail-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 34px 24px; border: 1px dashed var(--dsp-line-strong); border-radius: 16px; text-align: center; color: var(--dsp-muted); }
+.dsp-detail-empty h2 { margin: 12px 0 0; color: var(--dsp-fg); font-size: 14px; font-weight: 600; }
+.dsp-detail-empty p { margin: 0; max-width: 36ch; color: var(--dsp-muted); font-size: 12px; line-height: 1.6; }
+.dsp-empty-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--dsp-line); border-radius: 16px; background: var(--dsp-panel-2); color: var(--dsp-accent); }
+.dsp-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 64px 20px; border: 1px dashed var(--dsp-line); border-radius: 16px; text-align: center; }
+.dsp-empty .dsp-empty-icon { width: 44px; height: 44px; border-radius: 13px; color: var(--dsp-faint); }
+.dsp-empty h3 { margin: 10px 0 0; color: var(--dsp-fg); font-size: 14px; font-weight: 600; }
+.dsp-empty p { margin: 0; color: var(--dsp-muted); font-size: 12px; }
+@media (max-width: 1040px) {
+  .dsp-header { padding: 20px 22px 12px; }
+  .dsp-content { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 14px 22px 20px; }
+  .dsp-toolbar { flex-wrap: wrap; row-gap: 8px; }
+  .dsp-search { flex-basis: 260px; }
+  .dsp-cats { flex-basis: 100%; order: 3; }
+}
+@media (max-width: 880px) {
+  .dsp-root { height: auto; min-height: 100%; overflow: visible; }
+  .dsp-header { padding: 18px 18px 12px; }
+  .dsp-title-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .dsp-title { font-size: 20px; }
+  .dsp-search { flex: 1 1 100%; min-width: 0; }
+  .dsp-content { display: flex; flex-direction: column; gap: 16px; padding: 14px 18px 28px; }
+  .dsp-list { overflow: visible; padding-right: 0; }
+  .dsp-detail { order: -1; overflow: visible; }
+  .dsp-detail:not(.has-view) { display: none; }
+  .dsp-detail-card { position: static; }
+  .dsp-group-head { position: static; padding-top: 2px; }
+  .dsp-grid { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 8px; }
+}
+@media (max-width: 520px) {
+  .dsp-grid { grid-template-columns: 1fr; }
+  .dsp-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsp-root * { transition: none !important; scroll-behavior: auto !important; }
+  .dsp-card:hover { transform: none; }
+}
+`;
+
+    function PanelIcon(props) {
+      const size = (props && props.size) || 18;
+      const active = Boolean(props && props.active);
+      return h('svg', {
+        width: size,
+        height: size,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.7,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': true,
+        focusable: false,
+        style: { display: 'block', flex: 'none', opacity: active ? 1 : 0.86 },
+      },
+      h('path', { d: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z' }),
+      h('circle', { cx: 7.5, cy: 13.5, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+      h('circle', { cx: 9.8, cy: 9, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+      h('circle', { cx: 14.5, cy: 8.2, r: 1.15, fill: 'currentColor', stroke: 'none' }),
+      h('circle', { cx: 17.4, cy: 11.8, r: 1.15, fill: 'currentColor', stroke: 'none' })
+      );
+    }
+
+    function DesignStylePage(props) {
+      const locale = props && props.locale;
+      const language = useActiveLanguage(locale);
+      const t = React.useMemo(function makeT() { return makeTranslator(language); }, [language]);
+
+      const [query, setQuery] = React.useState('');
+      const [category, setCategory] = React.useState('all');
+      const [viewingSlug, setViewingSlug] = React.useState(null);
+      const [copyState, setCopyState] = React.useState('idle');
+      const [downloadState, setDownloadState] = React.useState('idle');
+      const [previewBroken, setPreviewBroken] = React.useState(false);
+      const copyTimer = React.useRef(null);
+      const downloadTimer = React.useRef(null);
+      const detailRef = React.useRef(null);
+
+      React.useEffect(function clearTimersOnUnmount() {
+        return function cleanup() {
+          if (copyTimer.current) clearTimeout(copyTimer.current);
+          if (downloadTimer.current) clearTimeout(downloadTimer.current);
+        };
+      }, []);
+
+      React.useEffect(function resetTransientState() {
+        setCopyState('idle');
+        setDownloadState('idle');
+        setPreviewBroken(false);
+        if (copyTimer.current) { clearTimeout(copyTimer.current); copyTimer.current = null; }
+        if (downloadTimer.current) { clearTimeout(downloadTimer.current); downloadTimer.current = null; }
+      }, [viewingSlug]);
+
+      React.useEffect(function revealDetailOnNarrowScreens() {
+        if (!viewingSlug || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+        if (!window.matchMedia('(max-width: 880px)').matches) return;
+        const node = detailRef.current;
+        if (node && typeof node.scrollIntoView === 'function') {
+          node.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+      }, [viewingSlug]);
+
+      const filteredStyles = React.useMemo(function filterStyles() {
+        const needle = query.trim().toLowerCase();
+        return STYLE_LIST.filter(function keep(style) {
+          if (category !== 'all' && style.category !== category) return false;
+          if (!needle) return true;
+          const cat = CATEGORY_BY_KEY[style.category];
+          const haystack = (style.name + ' ' + style.slug + ' ' + style.description + ' ' + cat.zh + ' ' + cat.en).toLowerCase();
+          return haystack.indexOf(needle) !== -1;
+        });
+      }, [query, category]);
+
+      const groups = React.useMemo(function groupStyles() {
+        return STYLE_CATEGORIES
+          .map(function toGroup(cat) {
+            return { cat: cat, styles: filteredStyles.filter(function inCategory(style) { return style.category === cat.key; }) };
+          })
+          .filter(function nonEmpty(group) { return group.styles.length > 0; });
+      }, [filteredStyles]);
+
+      const chips = React.useMemo(function buildChips() {
+        return [{ key: 'all', label: t('all'), count: STYLE_LIST.length }].concat(
+          STYLE_CATEGORIES.map(function toChip(cat) {
+            return { key: cat.key, label: categoryLabel(cat, language), count: CATEGORY_COUNTS[cat.key] };
+          })
+        );
+      }, [t, language]);
+
+      const viewed = viewingSlug ? STYLE_BY_SLUG[viewingSlug] : null;
+
+      function openDetail(style) {
+        setViewingSlug(style.slug);
+      }
+
+      async function copyLink() {
+        if (!viewed) return;
+        const copied = await copyText(viewed.url);
+        setCopyState(copied ? 'ok' : 'fail');
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(function resetCopyState() {
+          setCopyState('idle');
+          copyTimer.current = null;
+        }, 1800);
+      }
+
+      async function downloadDesign() {
+        if (!viewed || downloadState === 'working') return;
+        setDownloadState('working');
+        try {
+          const response = await fetch(viewed.url, { cache: 'no-store' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const text = await response.text();
+          const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+          const href = URL.createObjectURL(blob);
+          const anchor = document.createElement('a');
+          anchor.href = href;
+          anchor.download = viewed.slug + '-DESIGN.md';
+          anchor.style.display = 'none';
+          document.body.appendChild(anchor);
+          anchor.click();
+          anchor.remove();
+          setTimeout(function revoke() { URL.revokeObjectURL(href); }, 1500);
+          setDownloadState('done');
+          if (downloadTimer.current) clearTimeout(downloadTimer.current);
+          downloadTimer.current = setTimeout(function resetDownloadState() {
+            setDownloadState('idle');
+            downloadTimer.current = null;
+          }, 2200);
+        } catch (error) {
+          setDownloadState('error');
+        }
+      }
+
+      const isFiltered = query.trim().length > 0 || category !== 'all';
+
+      const header = h('header', { className: 'dsp-header' },
+        h('div', { className: 'dsp-title-row' },
+          h('div', null,
+            h('div', { className: 'dsp-eyebrow' },
+              h('span', { className: 'dsp-eyebrow-dot', 'aria-hidden': true }),
+              'awesome-design-md'
+            ),
+            h('h1', { className: 'dsp-title' }, t('title')),
+            h('p', { className: 'dsp-sub' }, t('subtitle', { count: STYLE_LIST.length }))
+          ),
+        ),
+        h('div', { className: 'dsp-toolbar' },
+          h('div', { className: 'dsp-search' },
+            h('span', { className: 'dsp-search-icon' }, h(SearchGlyph, { size: 15 })),
+            h('input', {
+              type: 'search',
+              value: query,
+              onChange: function onQueryChange(event) { setQuery(event.target.value); },
+              placeholder: t('searchPlaceholder'),
+              'aria-label': t('searchLabel'),
+              autoComplete: 'off',
+              spellCheck: false,
+            }),
+            query
+              ? h('button', {
+                  type: 'button',
+                  className: 'dsp-clear',
+                  onClick: function clearQuery() { setQuery(''); },
+                  'aria-label': t('clearSearch'),
+                  title: t('clearSearch'),
+                }, h(CloseGlyph, { size: 12 }))
+              : null
+          ),
+          h('div', { className: 'dsp-cats', role: 'group', 'aria-label': t('categoriesLabel') },
+            chips.map(function renderChip(chip) {
+              const active = category === chip.key;
+              return h('button', {
+                key: chip.key,
+                type: 'button',
+                className: 'dsp-cat' + (active ? ' is-active' : ''),
+                'aria-pressed': active,
+                onClick: function selectCategory() { setCategory(chip.key); },
+              },
+              h('span', null, chip.label),
+              h('span', { className: 'dsp-cat-count' }, String(chip.count))
+              );
+            })
+          )
+        )
+      );
+
+      const listContent = groups.length === 0
+        ? h('div', { className: 'dsp-empty' },
+            h('div', { className: 'dsp-empty-icon' }, h(PaletteGlyph, { size: 24 })),
+            h('h3', null, t('emptySearch.title')),
+            h('p', null, t('emptySearch.body'))
+          )
+        : groups.map(function renderGroup(group) {
+            const cat = group.cat;
+            const titleId = 'dsp-group-' + cat.key;
+            return h('section', { key: cat.key, className: 'dsp-group', 'aria-labelledby': titleId },
+              h('div', { className: 'dsp-group-head' },
+                h('h2', { id: titleId, className: 'dsp-group-title' }, categoryLabel(cat, language)),
+                h('span', { className: 'dsp-group-count' }, t('groupCount', { count: group.styles.length }))
+              ),
+              h('div', { className: 'dsp-grid' },
+                group.styles.map(function renderCard(style) {
+                  const isViewing = style.slug === viewingSlug;
+                  return h('button', {
+                    key: style.slug,
+                    type: 'button',
+                    className: 'dsp-card' + (isViewing ? ' is-viewing' : ''),
+                    'aria-pressed': isViewing,
+                    onClick: function selectStyle() { openDetail(style); },
+                  },
+                  h('span', { className: 'dsp-card-name' }, style.name),
+                  h('code', { className: 'dsp-card-slug' }, style.slug),
+                  h('span', { className: 'dsp-card-desc' }, style.description)
+                  );
+                })
+              )
+            );
+          });
+
+      const list = h('div', { className: 'dsp-list' },
+        isFiltered && groups.length > 0
+          ? h('p', { className: 'dsp-result-note' }, t('results', { count: filteredStyles.length }))
+          : null,
+        listContent
+      );
+
+      let detail;
+      if (viewed) {
+        const viewedCategory = CATEGORY_BY_KEY[viewed.category];
+        const copyLabel = copyState === 'ok' ? t('copied') : copyState === 'fail' ? t('copyFailed') : t('copyLink');
+        const downloadLabel = downloadState === 'working' ? t('downloading') : downloadState === 'done' ? t('downloaded') : t('download');
+        detail = h('aside', { ref: detailRef, className: 'dsp-detail has-view', 'aria-label': t('detailRegion') },
+          h('div', { className: 'dsp-detail-card' },
+            h('div', { className: 'dsp-detail-head' },
+              h('div', { className: 'dsp-mark', 'aria-hidden': true }, styleInitial(viewed.name)),
+              h('div', { className: 'dsp-detail-titles' },
+                h('h2', { className: 'dsp-detail-name' }, viewed.name),
+                h('div', { className: 'dsp-detail-meta' },
+                  h('code', { className: 'dsp-detail-slug' }, viewed.slug),
+                  h('span', { className: 'dsp-cat-badge' }, categoryLabel(viewedCategory, language))
+                )
+              )
+            ),
+            previewBroken
+              ? h('div', { className: 'dsp-preview dsp-preview-fallback' }, t('previewFailed'))
+              : h('div', { className: 'dsp-preview' },
+                  h('img', {
+                    src: '/design-style-picker/preview?slug=' + encodeURIComponent(viewed.slug),
+                    alt: t('previewAlt', { name: viewed.name }),
+                    loading: 'lazy',
+                    onError: function markPreviewBroken() { setPreviewBroken(true); },
+                  })
+                ),
+            h('div', { className: 'dsp-section-label' }, t('about')),
+            h('p', { className: 'dsp-description' }, viewed.description),
+            h('div', { className: 'dsp-section-label' }, t('rawLink')),
+            h('a', { className: 'dsp-url', href: viewed.url, target: '_blank', rel: 'noreferrer noopener' }, viewed.url),
+            h('div', { className: 'dsp-actions' },
+              h('div', { className: 'dsp-action-row' },
+                h('button', { type: 'button', className: 'dsp-btn', onClick: copyLink },
+                  h(CopyGlyph, { size: 14 }),
+                  copyLabel
+                ),
+                h('button', {
+                  type: 'button',
+                  className: 'dsp-btn',
+                  disabled: downloadState === 'working',
+                  onClick: downloadDesign,
+                },
+                  h(DownloadGlyph, { size: 14 }),
+                  downloadLabel
+                )
+              ),
+              downloadState === 'error'
+                ? h('p', { className: 'dsp-download-error' }, t('downloadFailed'))
+                : null
+            )
+          )
+        );
+      } else {
+        detail = h('aside', { ref: detailRef, className: 'dsp-detail', 'aria-label': t('detailRegion') },
+          h('div', { className: 'dsp-detail-empty' },
+            h('div', { className: 'dsp-empty-icon' }, h(PaletteGlyph, { size: 26 })),
+            h('h2', null, t('empty.title')),
+            h('p', null, t('empty.body'))
+          )
+        );
+      }
+
+      return h('div', { className: 'dsp-root' },
+        h('style', null, CSS),
+        header,
+        h('main', { className: 'dsp-content' }, list, detail)
+      );
+    }
+
+    function apply(ctx) {
+      const readActiveLocale = function readActiveLocale() {
+        try {
+          const service = ctx.locale;
+          const snapshot = service && typeof service.getSnapshot === 'function'
+            ? service.getSnapshot()
+            : service && typeof service.getLocale === 'function' ? service.getLocale() : null;
+          if (snapshot && typeof snapshot === 'object' && snapshot.active) activeSidebarLocale = String(snapshot.active);
+          else if (typeof snapshot === 'string' && snapshot) activeSidebarLocale = snapshot;
+        } catch (error) {}
+      };
+      readActiveLocale();
+      ctx.effect(function subscribeLocale() {
+        const unsubscribe = ctx.locale && typeof ctx.locale.subscribe === 'function'
+          ? ctx.locale.subscribe(readActiveLocale)
+          : null;
+        return function cleanup() { if (typeof unsubscribe === 'function') unsubscribe(); };
+      }, 'design-style-picker: active locale');
+      ctx.effect(function registerDictionary() {
+        return ctx.locale.register(NS, DICT);
+      }, 'design-style-picker: dictionaries');
+
+      ctx.slots.inject('main', function registerPage() {
+        return ctx.slots.register({
+          name: 'main',
+          key: PANEL_ID,
+          locale: NS,
+          inject: function injectProps() { return { locale: ctx.locale }; },
+        }, DesignStylePage);
+      });
+
+      ctx.slots.inject('sidebar.panellist', function registerSidebarEntry() {
+        return ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: PANEL_ID,
+          order: 34,
+          locale: NS,
+          label: function panelLabel() { return makeTranslator(detectLanguage())('panel.label'); },
+        }, PanelIcon);
+      });
+    }
+
+    return { inject: ['slots', 'locale'], apply: apply };
+  },
+});
