@@ -4,7 +4,9 @@
 可浏览 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
 的全部 **134 个设计风格**，查看每个风格的预览图，并复制或下载对应的 `DESIGN.md`。
 
-![DSH 侧边栏中的设计风格挑选器页面](assets/screenshot-1.png)
+![DSH 侧边栏中的设计风格挑选器页面（选中 Anthropic）](assets/screenshot-1.png)
+
+![DSH 侧边栏中的设计风格挑选器页面（选中 Claude）](assets/screenshot-2.png)
 
 *DSH 侧边栏中的设计风格挑选器：左侧浏览 134 个风格，右侧查看预览并复制或下载
 对应的 `DESIGN.md`。*
