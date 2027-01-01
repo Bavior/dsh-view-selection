@@ -2,15 +2,16 @@
 
 一个 DeepSeek Harness（DSH）界面插件：在左侧边栏增加一个「设计风格挑选器」页面，
 可浏览 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
-的全部 **134 个设计风格**，查看每个风格的预览图，并阅读、复制或下载对应的 `DESIGN.md`
+的全部 **134 个设计风格**，查看每个风格的预览图，在中文界面按明暗 / 气质 / 场景标签筛选，
+并排对比两个风格，并阅读、复制或下载对应的 `DESIGN.md`
 （文件随插件离线内置，另提供可直接发给 AI 的指令）。
 
-![DSH 侧边栏中的设计风格挑选器页面（选中 Claude）](assets/screenshot-1.png)
+![DSH 侧边栏中的设计风格挑选器页面：搜索「后台」并打开详情，显示中文简介、标签与英文原文](assets/screenshot-1.png)
 
-![DSH 侧边栏中的设计风格挑选器页面（选中 DeepSeek）](assets/screenshot-2.png)
+![设计风格挑选器对比视图：Claude 与 DeepSeek 并排显示预览图、中文简介与色板](assets/screenshot-2.png)
 
-*DSH 侧边栏中的设计风格挑选器：左侧浏览 134 个风格，右侧查看预览并复制或下载
-对应的 `DESIGN.md`。*
+*上图：中文界面按标签筛选、搜索「后台」，右侧详情显示中文简介、标签与英文原文。
+下图：Claude 与 DeepSeek 并排对比。*
 
 ![Anthropic 风格预览图](previews/anthropic.svg)
 
@@ -22,7 +23,13 @@
 - **侧边栏入口** — 点击调色盘图标「设计风格挑选器 / Design Style Picker」即可随时打开。
 - **134 个风格、12 个分类** — 风格列表（名称、slug、简介、分类）内嵌在客户端模块中，
   浏览和筛选无需联网。
-- **搜索** — 按风格名称、slug、简介或分类名实时过滤。
+- **搜索** — 按风格名称、slug、简介或分类名实时过滤；中文界面还会匹配中文简介、标签、
+  主色名称与明暗标签，因此「后台」「深色」「极简」等中文关键词也能搜到对应风格。
+- **中文简介与标签** — 中文界面为每个风格显示一句中文简介（英文原文保留在悬停提示与
+  详情区「英文原文」中），并标注明暗（浅色 / 深色 / 双主题）、气质与场景标签；
+  标签栏可按「明暗」「气质」「场景」筛选，并与分类、搜索条件叠加生效。数据存放在
+  `catalog.zh.json`，由本地宿主路由 `/design-style-picker/catalog-zh` 提供；
+  英文界面保持原样。
 - **并排对比** — 最多选 2 个风格加入对比（卡片上的「+」开关或详情面板「加入对比」），
   点击「开始对比」后，右侧并排展示两套预览图、分类标签、简介以及从各自 `DESIGN.md`
   解析出的色板；支持交换位置、替换（再点一张卡片）、移除、清空对比和返回详情，
@@ -65,8 +72,10 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
 ## 使用步骤
 
 1. 在左侧边栏点击调色盘图标「设计风格挑选器 / Design Style Picker」。
-2. 用分类标签或搜索框缩小范围。
-3. 点击一张风格卡片，右侧详情面板会显示名称、slug、分类、简介和预览图。
+2. 用分类标签或搜索框缩小范围；中文界面还可点「明暗 / 气质 / 场景」标签筛选，搜索会同时
+   匹配中文简介与标签。
+3. 点击一张风格卡片，右侧详情面板会显示名称、slug、分类、简介（中文界面为中文简介 + 英文原文）
+   和预览图。
 4. 点击「复制正文 / Copy DESIGN.md」复制完整正文，或点击「复制给 AI 的指令 / Copy AI prompt」
    复制带指令的版本；「复制链接 / Copy link」复制原始地址，「下载 DESIGN.md / Download」保存内置文件。
 5. 想对比两个风格时，在两张卡片上点「+」开关（或在详情面板点「加入对比」），再点「开始对比」。
@@ -79,7 +88,8 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
 | 路径 | 作用 |
 | --- | --- |
 | `client.js` | 浏览器端模块：注册主页面与侧边栏入口，内嵌 134 条风格数据、样式与交互逻辑。 |
-| `index.js` | 宿主端模块：注册只读的 `/design-style-picker/preview` 路由（`previews/<slug>.svg`）与 `/design-style-picker/content` 路由（`design-md/<slug>/DESIGN.md`）。 |
+| `index.js` | 宿主端模块：注册只读的 `/design-style-picker/preview` 路由（`previews/<slug>.svg`）、`/design-style-picker/content` 路由（`design-md/<slug>/DESIGN.md`）与 `/design-style-picker/catalog-zh` 路由（`catalog.zh.json`）。 |
+| `catalog.zh.json` | 本项目编写的中文简介与标签（明暗 / 气质 / 场景 / 主色名称），按 slug 组织，仅供中文界面使用。 |
 | `previews/` | 134 张 SVG 风格预览图，根据每个风格的 `DESIGN.md` 设计参数生成。 |
 | `design-md/` | 134 份上游 `DESIGN.md`（`design-md/<slug>/DESIGN.md`），随插件离线内置。 |
 | `cordis.patch.yml` | 本插件插入的 bundle 记录（`dsh-view-selection:design-style-picker`）。 |
@@ -99,6 +109,8 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
   `raw.githubusercontent.com`；回退失败时给出可读的错误提示。
 - 预览卡片是根据每个 `DESIGN.md` 的颜色 / 字体 / 圆角等参数生成的示意插图；少数上游风格缺少
   机器可读的 front matter，会使用尽力而为的回退样式。预览图不是原网站的像素级截图。
+- `catalog.zh.json`（中文简介、气质 / 场景标签、主色名称）由本项目为方便中文用户编写，
+  不属于上游数据；英文原文仍在详情区展示。
 - 无统计、无遥测、无后台请求。
 
 ## 许可证

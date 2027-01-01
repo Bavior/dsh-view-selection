@@ -1,0 +1,1781 @@
+{
+  "version": 1,
+  "updated": "2027-01-01",
+  "themes": {
+    "light": "浅色",
+    "dark": "深色",
+    "both": "双主题"
+  },
+  "moods": [
+    "极简",
+    "科技",
+    "专业",
+    "优雅",
+    "温暖",
+    "活力",
+    "沉稳",
+    "前卫",
+    "复古",
+    "奢华"
+  ],
+  "scenes": [
+    "官网",
+    "后台",
+    "SaaS",
+    "文档",
+    "博客",
+    "作品集",
+    "电商",
+    "金融",
+    "媒体",
+    "AI 产品",
+    "开发者工具",
+    "企业服务",
+    "消费应用",
+    "设计工具"
+  ],
+  "styles": {
+    "anthropic": {
+      "zhDesc": "象牙纸底与陶土橙，衬线混排的编辑感官网。",
+      "mood": [
+        "优雅",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "陶土橙"
+    },
+    "character": {
+      "zhDesc": "锌灰安静外壳与黑色胶囊按钮，陪伴式 AI 聊天。",
+      "mood": [
+        "极简",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "消费应用",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "claude": {
+      "zhDesc": "暖陶土强调与干净编辑排版，克制的 AI 助手官网。",
+      "mood": [
+        "优雅",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "陶土橙"
+    },
+    "cohere": {
+      "zhDesc": "鲜艳渐变与数据看板气质，企业级 AI 平台。",
+      "mood": [
+        "科技",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "AI 产品"
+      ],
+      "primary": "多色"
+    },
+    "deepseek": {
+      "zhDesc": "浅蓝天空与玻璃输入框，清透的开放权重模型站。",
+      "mood": [
+        "科技",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "蓝"
+    },
+    "elevenlabs": {
+      "zhDesc": "暗色电影感界面配声波元素，声音 AI 的沉浸体验。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "AI 产品",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "gemini": {
+      "zhDesc": "暖白聊天外壳与漂浮提示胶囊，柔和天蓝光晕。",
+      "mood": [
+        "温暖",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "消费应用"
+      ],
+      "primary": "蓝"
+    },
+    "huggingface": {
+      "zhDesc": "开发密集的白色枢纽，黑胶囊按钮与等宽仓库面板。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "jobright": {
+      "zhDesc": "春薄荷绿配黑色胶囊按钮，AI 求职平台的紧凑节奏。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "SaaS"
+      ],
+      "primary": "绿"
+    },
+    "langchain": {
+      "zhDesc": "近黑画布上的冰蓝光感，超细标题的 Agent 工程平台。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "冰蓝"
+    },
+    "midjourney": {
+      "zhDesc": "午夜靛蓝与等宽字体，玻璃胶囊按钮的图像生成站。",
+      "mood": [
+        "前卫",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "AI 产品",
+        "官网"
+      ],
+      "primary": "靛蓝"
+    },
+    "minimax": {
+      "zhDesc": "粗犷暗色界面与霓虹点缀，强调力量的模型品牌。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "AI 产品",
+        "官网"
+      ],
+      "primary": "橙红"
+    },
+    "mistral.ai": {
+      "zhDesc": "法式极简与紫色调，开放权重模型的锐利排版。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "橙"
+    },
+    "ollama": {
+      "zhDesc": "终端优先的单色极简，本地模型的纯粹工具感。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "openai": {
+      "zhDesc": "黑白近单色的编辑舞台，纸白上的墨迹与留白。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "opencode.ai": {
+      "zhDesc": "开发者中心的暗色主题，干净利落的代码平台。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "深灰"
+    },
+    "perplexity": {
+      "zhDesc": "近白应用外壳，以青蓝墨色替代纯黑的问答引擎。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "消费应用"
+      ],
+      "primary": "青蓝"
+    },
+    "replicate": {
+      "zhDesc": "纯白画布与代码优先，ML 模型的干净入口。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "开发者工具"
+      ],
+      "primary": "橙红"
+    },
+    "runwayml": {
+      "zhDesc": "电影节编辑气质与暗色影像，AI 创意工具叙事官网。",
+      "mood": [
+        "前卫",
+        "优雅"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "together.ai": {
+      "zhDesc": "技术蓝图风格的开源 AI 基础设施，理性克制。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "v0": {
+      "zhDesc": "近单色米白画布与单个提示框，紧凑字距的建站工具。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "开发者工具"
+      ],
+      "primary": "黑白"
+    },
+    "voltagent": {
+      "zhDesc": "虚空黑画布上的祖母绿强调，终端原生的 Agent 框架。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "绿"
+    },
+    "x.ai": {
+      "zhDesc": "黑白分明的未来极简，冷峻的 AI 实验室气质。",
+      "mood": [
+        "极简",
+        "前卫"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "bitbucket": {
+      "zhDesc": "单一饱和的 Atlassian 蓝，圆润胶囊与 Charlie 标题。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "蓝"
+    },
+    "cursor": {
+      "zhDesc": "流畅暗色界面配渐变强调，AI 优先的代码编辑器。",
+      "mood": [
+        "科技",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "橙"
+    },
+    "expo": {
+      "zhDesc": "深色主题与紧凑字距，代码中心的 React Native 平台。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "github": {
+      "zhDesc": "方格纸网格框架与黑白双主题，Mona Sans 的代码托管。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "both",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "gitlab": {
+      "zhDesc": "方角石墨与纸白条带，GitLab Sans 的 DevSecOps 平台。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "both",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "橙"
+    },
+    "jenkins": {
+      "zhDesc": "文档优先的白页与炭黑顶栏，Cerulean 蓝的自动化服务器。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "蓝"
+    },
+    "lovable": {
+      "zhDesc": "柔和渐变与友好开发者气质，AI 全栈建站工具。",
+      "mood": [
+        "活力",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "开发者工具"
+      ],
+      "primary": "多色"
+    },
+    "nuxt": {
+      "zhDesc": "暗色原生中性色，Outfit 标题配单一薄荷绿点缀。",
+      "mood": [
+        "科技",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "薄荷绿"
+    },
+    "raycast": {
+      "zhDesc": "利落暗色铬感与鲜明渐变，效率启动器的速度感。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "SaaS"
+      ],
+      "primary": "多色"
+    },
+    "replit": {
+      "zhDesc": "暖奶油画布与发光提示框，橙色动作的 AI 应用构建器。",
+      "mood": [
+        "温暖",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "AI 产品",
+        "开发者工具"
+      ],
+      "primary": "橙"
+    },
+    "retool": {
+      "zhDesc": "暖炭色与骨白对比，浅色标题的内部工具构建平台。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "黑白"
+    },
+    "storybook": {
+      "zhDesc": "午夜海军蓝配粉蓝辉光，组件工作坊的亮白画布。",
+      "mood": [
+        "科技",
+        "活力"
+      ],
+      "theme": "both",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "蓝"
+    },
+    "superhuman": {
+      "zhDesc": "高端暗色邮件界面，键盘优先与紫色辉光。",
+      "mood": [
+        "科技",
+        "奢华"
+      ],
+      "theme": "dark",
+      "scene": [
+        "SaaS",
+        "消费应用"
+      ],
+      "primary": "紫"
+    },
+    "svelte": {
+      "zhDesc": "近白纸面与衬线展示标题，手工排版感的框架官网。",
+      "mood": [
+        "优雅",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "开发者工具"
+      ],
+      "primary": "橙"
+    },
+    "tailwindcss": {
+      "zhDesc": "白色制图网格与超大紧凑标题，实用优先的 CSS 框架。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "青蓝"
+    },
+    "vercel": {
+      "zhDesc": "黑白精准的极简与 Geist 字体，前端部署平台的高级感。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "both",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "vite": {
+      "zhDesc": "暗色细线网格与电光紫纹理，前端构建工具的速度感。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "紫"
+    },
+    "warp": {
+      "zhDesc": "类 IDE 的暗色终端与块状命令界面，现代终端工具。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "黑白"
+    },
+    "algolia": {
+      "zhDesc": "午夜海军蓝条带与紧凑 Sora 标题，搜索发现 API。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "蓝"
+    },
+    "circleci": {
+      "zhDesc": "冷灰条带与深海军蓝面板，轻 Inter 标题的 CI/CD 平台。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "绿"
+    },
+    "clickhouse": {
+      "zhDesc": "黄强调色的技术文档风格，快速分析数据库。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "黄"
+    },
+    "composio": {
+      "zhDesc": "现代暗色配多彩集成图标，工具集成平台。",
+      "mood": [
+        "科技",
+        "活力"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "AI 产品"
+      ],
+      "primary": "蓝紫"
+    },
+    "databricks": {
+      "zhDesc": "白色与暖石色条带，深海军青的 AI 数据平台。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "后台"
+      ],
+      "primary": "红橙"
+    },
+    "docker": {
+      "zhDesc": "暖白底配近黑与电光蓝条带，GT Planar 的容器平台。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "企业服务"
+      ],
+      "primary": "蓝"
+    },
+    "hashicorp": {
+      "zhDesc": "企业级干净黑白，基础设施自动化的克制表达。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "开发者工具"
+      ],
+      "primary": "黑白"
+    },
+    "mixpanel": {
+      "zhDesc": "淡色细线页面，Garnett 字体与棱镜紫罗兰渐变。",
+      "mood": [
+        "专业",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "后台"
+      ],
+      "primary": "紫"
+    },
+    "mongodb": {
+      "zhDesc": "绿叶品牌与开发者文档导向，文档数据库。",
+      "mood": [
+        "专业",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "绿"
+    },
+    "netlify": {
+      "zhDesc": "大圆角白舞台与紧凑 Systemia 标题，Web 部署平台。",
+      "mood": [
+        "科技",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "官网"
+      ],
+      "primary": "青"
+    },
+    "oracle": {
+      "zhDesc": "暖中性阶梯与炭黑动作色，企业云与数据库的稳重感。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "后台"
+      ],
+      "primary": "深灰"
+    },
+    "planetscale": {
+      "zhDesc": "纯文本手册观感，等宽字体与 ASCII 图表的数据库。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "橙"
+    },
+    "posthog": {
+      "zhDesc": "俏皮刺猬品牌与开发者友好的暗色 UI，产品分析。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "SaaS",
+        "后台"
+      ],
+      "primary": "黄"
+    },
+    "prisma": {
+      "zhDesc": "纸纹质感上的柔白卡片与近黑胶囊，TypeScript ORM。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "黑白"
+    },
+    "sanity": {
+      "zhDesc": "暗色优先的编辑式营销表面，超大字标题的内容平台。",
+      "mood": [
+        "前卫",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "企业服务",
+        "SaaS"
+      ],
+      "primary": "黑白"
+    },
+    "sentry": {
+      "zhDesc": "暗色数据看板与粉紫强调，错误监控的密集美感。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "后台"
+      ],
+      "primary": "紫"
+    },
+    "snowflake": {
+      "zhDesc": "白与冷灰条带，单一天空蓝动作色与厚重标题。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "后台"
+      ],
+      "primary": "天蓝"
+    },
+    "supabase": {
+      "zhDesc": "暗黑翡翠绿主题与代码优先，开源 Firebase 替代。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "文档"
+      ],
+      "primary": "绿"
+    },
+    "arc": {
+      "zhDesc": "单页告别信与手写签名条带，柔和的浏览器品牌叙事。",
+      "mood": [
+        "前卫",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "消费应用"
+      ],
+      "primary": "黑白"
+    },
+    "basecamp": {
+      "zhDesc": "旋转粉彩画布上的文档式页面，黄色记号笔的项目管理。",
+      "mood": [
+        "温暖",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "后台"
+      ],
+      "primary": "黄"
+    },
+    "cal": {
+      "zhDesc": "干净中性的开源日程工具，开发者友好的简单。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "开发者工具"
+      ],
+      "primary": "黑白"
+    },
+    "gamma": {
+      "zhDesc": "星空海军蓝到明亮天空渐变，圆体字的 AI 演示文稿。",
+      "mood": [
+        "科技",
+        "活力"
+      ],
+      "theme": "dark",
+      "scene": [
+        "AI 产品",
+        "SaaS"
+      ],
+      "primary": "蓝"
+    },
+    "gitbook": {
+      "zhDesc": "纸白页面与暖近黑胶囊，炽橙标题的文档平台。",
+      "mood": [
+        "专业",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "文档",
+        "SaaS"
+      ],
+      "primary": "橙"
+    },
+    "intercom": {
+      "zhDesc": "友善的蓝色调与会话式界面模式，客户消息平台。",
+      "mood": [
+        "专业",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "企业服务"
+      ],
+      "primary": "蓝"
+    },
+    "linear.app": {
+      "zhDesc": "极致极简与精准的紫色点缀，面向工程师的项目管理。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "SaaS",
+        "开发者工具"
+      ],
+      "primary": "紫"
+    },
+    "loom": {
+      "zhDesc": "利落白纸与自信钴蓝，枕头般圆润的异步视频工具。",
+      "mood": [
+        "极简",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "媒体"
+      ],
+      "primary": "蓝"
+    },
+    "mintlify": {
+      "zhDesc": "干净绿点缀、阅读优化的文档平台。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "文档",
+        "开发者工具"
+      ],
+      "primary": "绿"
+    },
+    "monday": {
+      "zhDesc": "厚重 Poppins 标题与电光靛蓝 CTA，多状态强调色的工作系统。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "后台"
+      ],
+      "primary": "靛蓝"
+    },
+    "notion": {
+      "zhDesc": "暖极简与衬线标题，柔和表面的全能工作空间。",
+      "mood": [
+        "极简",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "文档"
+      ],
+      "primary": "紫"
+    },
+    "resend": {
+      "zhDesc": "开发者邮件 API，极简暗色与等宽点缀。",
+      "mood": [
+        "科技",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "开发者工具",
+        "SaaS"
+      ],
+      "primary": "黑白"
+    },
+    "sap": {
+      "zhDesc": "白画布与扁平蓝色条带，应用框架式的企业软件。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "后台"
+      ],
+      "primary": "蓝"
+    },
+    "todoist": {
+      "zhDesc": "暖米白页面与单一触感红动作色，Graphik 标题的任务管理。",
+      "mood": [
+        "温暖",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "消费应用"
+      ],
+      "primary": "红"
+    },
+    "zapier": {
+      "zhDesc": "暖橙与友好插画驱动的自动化平台。",
+      "mood": [
+        "活力",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "官网"
+      ],
+      "primary": "橙"
+    },
+    "airtable": {
+      "zhDesc": "彩色友好与结构化数据美学的电子表格-数据库混合。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "后台"
+      ],
+      "primary": "多色"
+    },
+    "clay": {
+      "zhDesc": "有机形状与柔和渐变，艺术指导式的创意机构。",
+      "mood": [
+        "前卫",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "作品集"
+      ],
+      "primary": "多色"
+    },
+    "dribbble": {
+      "zhDesc": "画廊优先的白色页面与 Mona Sans，粉色强调的设计展示。",
+      "mood": [
+        "活力",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "作品集",
+        "媒体"
+      ],
+      "primary": "粉"
+    },
+    "figma": {
+      "zhDesc": "鲜活多色、俏皮而专业的设计协作工具。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "设计工具"
+      ],
+      "primary": "多色"
+    },
+    "framer": {
+      "zhDesc": "大胆黑白与蓝色，动效优先的设计驱动建站工具。",
+      "mood": [
+        "前卫",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "设计工具"
+      ],
+      "primary": "蓝"
+    },
+    "miro": {
+      "zhDesc": "明亮黄色强调与无限画布，视觉协作工具。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "设计工具"
+      ],
+      "primary": "黄"
+    },
+    "sketch": {
+      "zhDesc": "衬线体混排 Inter，柔和灰画布与亮黑胶囊的 Mac 设计工具。",
+      "mood": [
+        "优雅",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "设计工具",
+        "SaaS"
+      ],
+      "primary": "黑白"
+    },
+    "webflow": {
+      "zhDesc": "蓝色点缀与打磨过的营销官网质感，可视化建站工具。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "设计工具"
+      ],
+      "primary": "蓝"
+    },
+    "binance": {
+      "zhDesc": "币安黄配单色的交易紧迫感，加密交易所。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "金融",
+        "消费应用"
+      ],
+      "primary": "黄"
+    },
+    "chase": {
+      "zhDesc": "饱满 Chase 蓝与独立开户绿，Open Sans 的消费银行。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "消费应用"
+      ],
+      "primary": "蓝"
+    },
+    "coinbase": {
+      "zhDesc": "干净的蓝色品牌与机构信任感，加密交易所。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "消费应用"
+      ],
+      "primary": "蓝"
+    },
+    "kraken": {
+      "zhDesc": "紫色点缀的暗色 UI 与数据密集看板，加密交易。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "金融",
+        "后台"
+      ],
+      "primary": "紫"
+    },
+    "mastercard": {
+      "zhDesc": "暖奶油画布、轨道胶囊形状与编辑温度，全球支付网络。",
+      "mood": [
+        "优雅",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "官网"
+      ],
+      "primary": "红"
+    },
+    "mercury": {
+      "zhDesc": "墨紫夜色世界与靛蓝动作胶囊，创业公司银行。",
+      "mood": [
+        "优雅",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "金融",
+        "后台"
+      ],
+      "primary": "靛蓝"
+    },
+    "nerdwallet": {
+      "zhDesc": "深云杉绿与薄荷水洗，近方角的个人理财比较平台。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "媒体"
+      ],
+      "primary": "绿"
+    },
+    "paypal": {
+      "zhDesc": "单色优先与超大 900 字重标题，全幅色彩的支付品牌。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "官网"
+      ],
+      "primary": "蓝"
+    },
+    "ramp": {
+      "zhDesc": "近单色白与石色，酸性青柠点缀的支出管理。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "后台"
+      ],
+      "primary": "青柠绿"
+    },
+    "revolut": {
+      "zhDesc": "利落暗色界面与渐变卡片，数字银行的金融科技精度。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "dark",
+      "scene": [
+        "金融",
+        "消费应用"
+      ],
+      "primary": "靛蓝"
+    },
+    "squareup": {
+      "zhDesc": "高对比展示衬线与几何无衬线，Square 蓝胶囊的商务平台。",
+      "mood": [
+        "专业",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "后台"
+      ],
+      "primary": "蓝"
+    },
+    "stripe": {
+      "zhDesc": "标志性的紫色渐变与 300 字重优雅，支付基础设施。",
+      "mood": [
+        "优雅",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "开发者工具"
+      ],
+      "primary": "紫"
+    },
+    "wise": {
+      "zhDesc": "明亮绿色强调与友好清晰，国际汇款。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "金融",
+        "消费应用"
+      ],
+      "primary": "亮绿"
+    },
+    "airbnb": {
+      "zhDesc": "暖珊瑚强调与摄影驱动、圆润 UI 的旅行市场。",
+      "mood": [
+        "温暖",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "消费应用"
+      ],
+      "primary": "珊瑚红"
+    },
+    "meta": {
+      "zhDesc": "摄影优先、黑白双表面与 Meta 蓝 CTA 的科技零售。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "both",
+      "scene": [
+        "电商",
+        "官网"
+      ],
+      "primary": "蓝"
+    },
+    "mydealz": {
+      "zhDesc": "密集白卡信息流与冷热投票胶囊，德国折扣社区。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "媒体"
+      ],
+      "primary": "绿"
+    },
+    "nike": {
+      "zhDesc": "单色 UI、超大 Futura 大写与全幅摄影，运动零售。",
+      "mood": [
+        "前卫",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "ysl": {
+      "zhDesc": "严厉的黑白店面与小号 Helvetica 大写，奢侈时装屋。",
+      "mood": [
+        "奢华",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "shopify": {
+      "zhDesc": "暗色电影感与霓虹绿强调，超细标题的电商平台。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "电商",
+        "企业服务"
+      ],
+      "primary": "荧光绿"
+    },
+    "starbucks": {
+      "zhDesc": "四层大地绿系统与暖奶油画布，咖啡零售旗舰。",
+      "mood": [
+        "温暖",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "消费应用"
+      ],
+      "primary": "绿"
+    },
+    "1win": {
+      "zhDesc": "近黑画布与鲜绿动作色，密集的加密博彩与体育书。",
+      "mood": [
+        "科技",
+        "活力"
+      ],
+      "theme": "dark",
+      "scene": [
+        "金融",
+        "媒体"
+      ],
+      "primary": "绿"
+    },
+    "aljazeera": {
+      "zhDesc": "扁平白纸与密集 Roboto 标题，橙色标志的全球新闻网络。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "媒体",
+        "官网"
+      ],
+      "primary": "橙"
+    },
+    "apple": {
+      "zhDesc": "高级留白与 SF Pro，电影感影像的消费电子官网。",
+      "mood": [
+        "极简",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "黑白"
+    },
+    "dji": {
+      "zhDesc": "影棚产品砖块与工程蓝胶囊，紧凑字距的无人机影像。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "电商",
+        "官网"
+      ],
+      "primary": "蓝"
+    },
+    "ghost": {
+      "zhDesc": "粗体 Inter、白/石板/海军蓝条带，开源出版平台。",
+      "mood": [
+        "极简",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "媒体",
+        "博客"
+      ],
+      "primary": "黑白"
+    },
+    "hp": {
+      "zhDesc": "纯白画布与 HP 电光蓝信号 CTA，几何字体的硬件品牌。",
+      "mood": [
+        "科技",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "电商"
+      ],
+      "primary": "蓝"
+    },
+    "ibm": {
+      "zhDesc": "Carbon 设计系统与结构化蓝色调，企业技术。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "官网"
+      ],
+      "primary": "蓝"
+    },
+    "nvidia": {
+      "zhDesc": "绿黑能量与技术力量美学，GPU 计算。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "企业服务",
+        "AI 产品"
+      ],
+      "primary": "绿"
+    },
+    "oura": {
+      "zhDesc": "暖纸奶油、编辑衬线体与大地色点缀，智能戒指品牌。",
+      "mood": [
+        "优雅",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "消费应用"
+      ],
+      "primary": "大地色"
+    },
+    "pinterest": {
+      "zhDesc": "红色强调、瀑布流网格与图像优先的视觉发现平台。",
+      "mood": [
+        "活力",
+        "温暖"
+      ],
+      "theme": "light",
+      "scene": [
+        "媒体",
+        "消费应用"
+      ],
+      "primary": "红"
+    },
+    "playstation": {
+      "zhDesc": "三表面渠道布局与青色悬停缩放，游戏主机零售。",
+      "mood": [
+        "科技",
+        "前卫"
+      ],
+      "theme": "both",
+      "scene": [
+        "电商",
+        "消费应用"
+      ],
+      "primary": "蓝"
+    },
+    "spacex": {
+      "zhDesc": "冷峻黑白与全幅影像，未来主义的航天技术。",
+      "mood": [
+        "前卫",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "黑白"
+    },
+    "spotify": {
+      "zhDesc": "暗色上的鲜活绿色、粗体字与专辑艺术，音乐流媒体。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "媒体",
+        "消费应用"
+      ],
+      "primary": "绿"
+    },
+    "suno": {
+      "zhDesc": "近黑聆听室与象牙白胶囊，Editorial New 的 AI 音乐创作。",
+      "mood": [
+        "前卫",
+        "科技"
+      ],
+      "theme": "dark",
+      "scene": [
+        "AI 产品",
+        "媒体"
+      ],
+      "primary": "象牙白"
+    },
+    "theverge": {
+      "zhDesc": "酸性薄荷与紫外强调，Manuka 标题的科技编辑媒体。",
+      "mood": [
+        "前卫",
+        "活力"
+      ],
+      "theme": "dark",
+      "scene": [
+        "媒体",
+        "博客"
+      ],
+      "primary": "多色"
+    },
+    "threads": {
+      "zhDesc": "单色内容优先外壳与黑色胶囊按钮，细线感的社交应用。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "both",
+      "scene": [
+        "媒体",
+        "消费应用"
+      ],
+      "primary": "黑白"
+    },
+    "uber": {
+      "zhDesc": "大胆黑白与紧凑字体，城市移动平台。",
+      "mood": [
+        "专业",
+        "极简"
+      ],
+      "theme": "light",
+      "scene": [
+        "消费应用",
+        "官网"
+      ],
+      "primary": "黑白"
+    },
+    "vodafone": {
+      "zhDesc": "纪念碑式大写展示与 Vodafone 红章节条带，全球电信品牌。",
+      "mood": [
+        "专业",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "企业服务"
+      ],
+      "primary": "红"
+    },
+    "wired": {
+      "zhDesc": "纸白大报密度与定制衬线、墨蓝链接，科技杂志。",
+      "mood": [
+        "专业",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "媒体",
+        "博客"
+      ],
+      "primary": "黑白"
+    },
+    "deloitte": {
+      "zhDesc": "炭灰导航与摄影首屏遮罩，坚决的青绿色点缀，全球咨询。",
+      "mood": [
+        "专业",
+        "沉稳"
+      ],
+      "theme": "both",
+      "scene": [
+        "企业服务",
+        "官网"
+      ],
+      "primary": "青绿"
+    },
+    "mckinsey": {
+      "zhDesc": "轻盈超大标题与全幅摄影，零圆角的咨询公司。",
+      "mood": [
+        "专业",
+        "优雅"
+      ],
+      "theme": "light",
+      "scene": [
+        "企业服务",
+        "官网"
+      ],
+      "primary": "蓝"
+    },
+    "palantir": {
+      "zhDesc": "冷峻暗色工业系统与等宽细节，数据与国防软件。",
+      "mood": [
+        "专业",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "企业服务",
+        "后台"
+      ],
+      "primary": "墨绿"
+    },
+    "bmw": {
+      "zhDesc": "暗色高级表面与精准德国工程美学，豪华汽车。",
+      "mood": [
+        "专业",
+        "奢华"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "电商"
+      ],
+      "primary": "蓝"
+    },
+    "bmw-m": {
+      "zhDesc": "赛车运动灵感的对比与 M 彩色点缀，性能汽车。",
+      "mood": [
+        "前卫",
+        "奢华"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "多色"
+    },
+    "bugatti": {
+      "zhDesc": "影院级黑画布与单色简朴、纪念碑式展示字体。",
+      "mood": [
+        "奢华",
+        "极简"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "黑白"
+    },
+    "ferrari": {
+      "zhDesc": "明暗对照黑白编辑与 Ferrari 红强信号，豪华汽车。",
+      "mood": [
+        "奢华",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "红"
+    },
+    "lamborghini": {
+      "zhDesc": "纯黑教堂与金色点缀，LamboType 定制的豪华超跑。",
+      "mood": [
+        "奢华",
+        "前卫"
+      ],
+      "theme": "dark",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "金"
+    },
+    "renault": {
+      "zhDesc": "鲜明的极光渐变与 NouvelR 专有字体，零圆角的法国汽车。",
+      "mood": [
+        "活力",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "黄"
+    },
+    "tesla": {
+      "zhDesc": "激进做减法与电影感全幅取景，Universal Sans 的电动车。",
+      "mood": [
+        "极简",
+        "科技"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "电商"
+      ],
+      "primary": "黑白"
+    },
+    "dell-1996": {
+      "zhDesc": "目录时代的粗黑页面边框与平面色块导航，复古企业站。",
+      "mood": [
+        "复古",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "电商"
+      ],
+      "primary": "红"
+    },
+    "nintendo-2001": {
+      "zhDesc": "拉丝长春花蓝金属面板与半调点阵，Y2K 主机网络。",
+      "mood": [
+        "复古",
+        "活力"
+      ],
+      "theme": "light",
+      "scene": [
+        "官网",
+        "媒体"
+      ],
+      "primary": "红"
+    },
+    "slack": {
+      "zhDesc": "茄子紫品牌与四色井号，线框友好的团队协作工具。",
+      "mood": [
+        "活力",
+        "专业"
+      ],
+      "theme": "light",
+      "scene": [
+        "SaaS",
+        "企业服务"
+      ],
+      "primary": "茄子紫"
+    }
+  }
+}

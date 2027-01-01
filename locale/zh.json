@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "设计风格挑选器",
-    "description": "浏览 VoltAgent/awesome-design-md 的全部 134 个设计风格，查看风格预览图，并排对比两个风格，内置离线 DESIGN.md，可复制正文或给 AI 的指令，也可下载文件。"
+    "description": "浏览 VoltAgent/awesome-design-md 的全部 134 个设计风格，查看预览图，按明暗 / 气质 / 场景标签筛选，并排对比两个风格；内置离线 DESIGN.md，可复制正文或给 AI 的指令，也可下载文件。"
   }
 }

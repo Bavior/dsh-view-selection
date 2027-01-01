@@ -2,6 +2,24 @@
 
 ## 1.2.0 — 2027-01-01
 
+- S3: **Chinese summaries, tags and tag filters**.
+  - Add `catalog.zh.json` (134 entries keyed by slug): a ≤40-character Chinese
+    summary, `mood` and `scene` tag arrays, `theme` (`light` / `dark` / `both`)
+    and a primary-color label, with shared `themes` / `moods` / `scenes` lists.
+  - Add the read-only Host route `/design-style-picker/catalog-zh` (auth required,
+    GET/HEAD, JSON, slug-agnostic; 404 when the catalog file is missing) and ship
+    `catalog.zh.json` in the package `files`.
+  - Chinese UI: tag bar with three groups (明暗 / 气质 / 场景), tag chips combine
+    with the category and search filters; style cards show the Chinese summary
+    plus mood/scene tags (original English description kept in the tooltip);
+    search also matches Chinese summaries, tags, the primary-color label and the
+    theme label.
+  - Detail panel in the zh UI: Chinese summary, tag chips (明暗 / 气质 / 场景 /
+    主色) and the original English description under 「英文原文」. Compare columns
+    show the Chinese summary in the zh UI. English UI is unchanged.
+  - Update locale descriptions, README / README.zh, and add S3 host route and
+    render tests (catalog integrity, tag filters, AND-combination, Chinese search,
+    localized detail/compare, English regression).
 - S2: **side-by-side compare view** for up to two styles.
   - Compare tray at the bottom holds two slots (remove button on each; an empty
     slot and a "pick one more style" hint while only one style is selected).
