@@ -1,6 +1,6 @@
 {
   "name": "dsh-view-selection",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "DeepSeek Harness design style picker: browse 134 design styles from VoltAgent/awesome-design-md, preview and compare two styles, filter by theme/mood/scenario tags in the Chinese UI, and copy or download each bundled DESIGN.md file.",
   "license": "MIT",
   "type": "module",

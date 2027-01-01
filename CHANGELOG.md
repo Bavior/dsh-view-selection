@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 2027-01-01
+## 1.2.1 — 2027-01-01
 
 - **Visible name**: the page title, sidebar entry and locale metadata now read
   「设计风格 / Design Style」 instead of 「设计风格挑选器 / Design Style Picker」.
