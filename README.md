@@ -5,9 +5,9 @@ left sidebar. Browse all **134 design styles** from
 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md),
 view a preview of each style, and copy or download the matching `DESIGN.md`.
 
-![Design Style Picker page in the DSH sidebar with the Anthropic style selected](assets/screenshot-1.png)
+![Design Style Picker page in the DSH sidebar with the Claude style selected](assets/screenshot-1.png)
 
-![Design Style Picker page in the DSH sidebar with the Claude style selected](assets/screenshot-2.png)
+![Design Style Picker page in the DSH sidebar with the DeepSeek style selected](assets/screenshot-2.png)
 
 *The Design Style Picker page in the DSH sidebar: browse all 134 styles on the
 left, preview a style and copy or download its `DESIGN.md` on the right.*
