@@ -5,9 +5,9 @@
 的全部 **134 个设计风格**，查看每个风格的预览图，并阅读、复制或下载对应的 `DESIGN.md`
 （文件随插件离线内置，另提供可直接发给 AI 的指令）。
 
-![DSH 侧边栏中的设计风格挑选器页面（选中 Anthropic）](assets/screenshot-1.png)
+![DSH 侧边栏中的设计风格挑选器页面（选中 Claude）](assets/screenshot-1.png)
 
-![DSH 侧边栏中的设计风格挑选器页面（选中 Claude）](assets/screenshot-2.png)
+![DSH 侧边栏中的设计风格挑选器页面（选中 DeepSeek）](assets/screenshot-2.png)
 
 *DSH 侧边栏中的设计风格挑选器：左侧浏览 134 个风格，右侧查看预览并复制或下载
 对应的 `DESIGN.md`。*
