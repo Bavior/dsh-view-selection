@@ -2,7 +2,8 @@
 
 一个 DeepSeek Harness（DSH）界面插件：在左侧边栏增加一个「设计风格挑选器」页面，
 可浏览 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
-的全部 **134 个设计风格**，查看每个风格的预览图，并复制或下载对应的 `DESIGN.md`。
+的全部 **134 个设计风格**，查看每个风格的预览图，并阅读、复制或下载对应的 `DESIGN.md`
+（文件随插件离线内置，另提供可直接发给 AI 的指令）。
 
 ![DSH 侧边栏中的设计风格挑选器页面（选中 Claude）](assets/screenshot-1.png)
 
@@ -25,7 +26,14 @@
 - **风格预览** — 点击卡片打开详情面板，显示由本地宿主路由
   `/design-style-picker/preview?slug=<slug>` 提供的 SVG 预览图（配色、字体、按钮与组件示例）；
   该路由需要已登录的 DSH 会话，且只接受已知 slug。
-- **复制链接 / 下载 DESIGN.md** — 复制上游 GitHub 原始文件地址，或直接下载保存到本机。
+- **离线内置 DESIGN.md** — 全部 134 份上游 `DESIGN.md` 随插件存放在
+  `design-md/<slug>/DESIGN.md`，由本地宿主路由
+  `/design-style-picker/content?slug=<slug>` 提供（鉴权与 slug 规则同预览）；复制与下载无需联网。
+- **复制正文 / 复制给 AI 的指令** — 一键复制完整 `DESIGN.md`，或复制“请遵循以下设计规范…… + 正文”
+  的固定模板（随页面语言变化），可直接发给 AI 助手让页面按该风格实现或改造；详情区仍保留 GitHub 原始链接。
+- **下载 DESIGN.md** — 直接保存内置文件，不再依赖 `raw.githubusercontent.com`；若宿主端是旧版、
+  没有 content 路由，会自动回退到上游原始文件。
+- **清晰的交互反馈** — 复制成功/失败均有 toast 提示；剪贴板不可用时弹出手动复制框并自动选中全文。
 - **不藏状态** — 页面不读取、不修改项目文件，也不保存“当前风格”。
 
 ## 环境要求与安装
@@ -53,17 +61,18 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
 1. 在左侧边栏点击调色盘图标「设计风格挑选器 / Design Style Picker」。
 2. 用分类标签或搜索框缩小范围。
 3. 点击一张风格卡片，右侧详情面板会显示名称、slug、分类、简介和预览图。
-4. 点击「复制链接 / Copy link」复制原始 `DESIGN.md` 地址，或点击
-   「下载 DESIGN.md / Download DESIGN.md」保存到本机。
-5. 把下载的 `DESIGN.md` 放到项目根目录（或把原始链接发给 AI 助手），即可按该风格生成页面。
+4. 点击「复制正文 / Copy DESIGN.md」复制完整正文，或点击「复制给 AI 的指令 / Copy AI prompt」
+   复制带指令的版本；「复制链接 / Copy link」复制原始地址，「下载 DESIGN.md / Download」保存内置文件。
+5. 把指令贴给 AI 助手、把 `DESIGN.md` 放进项目根目录，或使用原始链接，三种方式都会应用同一风格。
 
 ## 文件结构
 
 | 路径 | 作用 |
 | --- | --- |
 | `client.js` | 浏览器端模块：注册主页面与侧边栏入口，内嵌 134 条风格数据、样式与交互逻辑。 |
-| `index.js` | 宿主端模块：注册只读的 `/design-style-picker/preview` 路由，提供 `previews/<slug>.svg`。 |
+| `index.js` | 宿主端模块：注册只读的 `/design-style-picker/preview` 路由（`previews/<slug>.svg`）与 `/design-style-picker/content` 路由（`design-md/<slug>/DESIGN.md`）。 |
 | `previews/` | 134 张 SVG 风格预览图，根据每个风格的 `DESIGN.md` 设计参数生成。 |
+| `design-md/` | 134 份上游 `DESIGN.md`（`design-md/<slug>/DESIGN.md`），随插件离线内置。 |
 | `cordis.patch.yml` | 本插件插入的 bundle 记录（`dsh-view-selection:design-style-picker`）。 |
 | `locale/` | 页面标题与描述资源（中 / 英）。 |
 | `icon.svg`、`assets/icon-180.png` | 插件图标与插件市场图标。 |
@@ -74,9 +83,11 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
 - 风格名称、slug、简介、分类以及生成预览图所用的设计参数来自
   [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
   （MIT，Copyright (c) 2026 VoltAgent），详见 [NOTICE.md](NOTICE.md)。
-- 插件**不打包**上游的 `DESIGN.md` 文件。点击“下载”时，浏览器会实时请求
-  `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`。
-- 如果网络屏蔽了 `raw.githubusercontent.com`，直接下载会提示错误，仍可复制链接改用其它途径打开。
+- 插件**内置**全部 134 份上游 `DESIGN.md`（原样取自
+  `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`），
+  位于 `design-md/<slug>/DESIGN.md`；复制与下载均读取内置文件，原始链接仅保留作参考。
+- 只有“复制链接”和兼容回退会访问网络：若宿主端为旧版本、没有 content 路由，正文请求会回退到
+  `raw.githubusercontent.com`；回退失败时给出可读的错误提示。
 - 预览卡片是根据每个 `DESIGN.md` 的颜色 / 字体 / 圆角等参数生成的示意插图；少数上游风格缺少
   机器可读的 front matter，会使用尽力而为的回退样式。预览图不是原网站的像素级截图。
 - 无统计、无遥测、无后台请求。

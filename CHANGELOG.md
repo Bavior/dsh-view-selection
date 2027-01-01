@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 — 2027-01-01
+
+- Bundle all 134 upstream `DESIGN.md` files under `design-md/<slug>/DESIGN.md`
+  (verbatim copies, 4,075,316 bytes) next to the existing `previews/`.
+- Add the Host route `/design-style-picker/content?slug=<slug>` (auth required,
+  GET/HEAD, slug validated, `text/markdown; charset=utf-8`).
+- Detail panel: add **Copy DESIGN.md** and **Copy AI prompt** (primary) buttons;
+  copy actions show toasts and, when clipboard access is blocked, open a
+  manual-copy dialog with the full text selected.
+- Download now reads the bundled content through the local route and no longer
+  depends on `raw.githubusercontent.com`; an older Host half without the content
+  route falls back to the upstream raw file.
+- Update locale descriptions, README/README.zh, DETAIL docs and `files` in
+  `package.json`; add S1 host and render tests.
+
 ## 1.0.2 — 2026-12-29
 
 - Lower the DSH 0.4 prerelease floor from `0.4.0-rc.2` to `0.4.0-rc.1`:

@@ -8,6 +8,7 @@ window.__ModuleLoader__.load({
     const PACKAGE_NAME = 'dsh-view-selection';
     const PANEL_ID = PACKAGE_NAME + ':design-style-picker';
     const RAW_BASE = 'https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/';
+    const CONTENT_ENDPOINT = '/design-style-picker/content?slug=';
 
     /** Category order and localized labels. The Chinese labels match the source README. */
     const STYLE_CATEGORIES = [
@@ -210,7 +211,7 @@ window.__ModuleLoader__.load({
       en: {
         'panel.label': 'Design Style Picker',
         'title': 'Design Style Picker',
-        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, and grab the DESIGN.md file.',
+        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, or download the file.',
         'searchPlaceholder': 'Search styles, slugs, or traits…',
         'searchLabel': 'Search design styles',
         'clearSearch': 'Clear search',
@@ -223,22 +224,34 @@ window.__ModuleLoader__.load({
         'copyLink': 'Copy link',
         'copied': 'Copied',
         'copyFailed': 'Copy failed',
-        'download': 'Download DESIGN.md',
+        'copyBody': 'Copy DESIGN.md',
+        'copyPrompt': 'Copy AI prompt',
+        'loading': 'Loading…',
+        'contentError': 'Could not load DESIGN.md. Make sure the plugin is up to date, then try again.',
+        'toast.copiedLink': 'Copied link',
+        'toast.copiedBody': 'Copied DESIGN.md',
+        'toast.copiedPrompt': 'Copied AI prompt',
+        'toast.copyFailed': 'Copy failed — copy the text manually.',
+        'manualCopyTitle': 'Copy manually',
+        'manualCopyHint': 'Clipboard access is unavailable here. Select the text below and copy it (Ctrl+C / Cmd+C).',
+        'manualCopyClose': 'Close',
+        'download': 'Download',
         'downloading': 'Downloading…',
         'downloaded': 'Downloaded',
-        'downloadFailed': 'Could not download the file directly. Open the raw link above in a new tab and save it manually.',
+        'downloadFailed': 'Could not load DESIGN.md. Open the raw link above in a new tab and save it manually.',
         'previewAlt': 'Design style preview for {name}',
         'previewFailed': 'Preview unavailable for this style.',
         'empty.title': 'Pick a style',
-        'empty.body': 'Click any style card to see its description and get its DESIGN.md raw link, then copy or download the file.',
+        'empty.body': 'Click any style card to see its description, copy its DESIGN.md or an AI-ready prompt, and download the file offline.',
         'emptySearch.title': 'No matching styles',
         'emptySearch.body': 'Try a different keyword or category.',
         'detailRegion': 'Style details',
+        'actionsLabel': 'Style actions',
       },
       zh: {
         'panel.label': '设计风格挑选器',
         'title': '设计风格挑选器',
-        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，并获取对应的 DESIGN.md 文件。',
+        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，也可下载文件。',
         'searchPlaceholder': '搜索风格、slug 或特征…',
         'searchLabel': '搜索设计风格',
         'clearSearch': '清除搜索',
@@ -251,17 +264,29 @@ window.__ModuleLoader__.load({
         'copyLink': '复制链接',
         'copied': '已复制',
         'copyFailed': '复制失败',
+        'copyBody': '复制正文',
+        'copyPrompt': '复制给 AI 的指令',
+        'loading': '加载中…',
+        'contentError': '正文加载失败，请确认插件已更新后重试。',
+        'toast.copiedLink': '已复制链接',
+        'toast.copiedBody': '已复制 DESIGN.md',
+        'toast.copiedPrompt': '已复制给 AI 的指令',
+        'toast.copyFailed': '复制失败，请手动复制',
+        'manualCopyTitle': '手动复制',
+        'manualCopyHint': '当前环境无法访问剪贴板，请全选下面的内容后手动复制（Ctrl+C / Cmd+C）。',
+        'manualCopyClose': '关闭',
         'download': '下载 DESIGN.md',
         'downloading': '下载中…',
         'downloaded': '已开始下载',
-        'downloadFailed': '无法直接下载。请点击上方原始链接，在新标签页中打开后手动保存。',
+        'downloadFailed': '无法获取 DESIGN.md。请点击上方原始链接，在新标签页中打开后手动保存。',
         'previewAlt': '{name} 的设计风格预览图',
         'previewFailed': '该风格暂无可用预览图。',
         'empty.title': '选择一个风格',
-        'empty.body': '点击任意风格卡片查看简介并获取对应 DESIGN.md 的原始文件链接，然后复制或下载。',
+        'empty.body': '点击任意风格卡片查看简介、复制正文或给 AI 的指令，也可以下载对应的 DESIGN.md。',
         'emptySearch.title': '没有匹配的风格',
         'emptySearch.body': '试试其他关键词或分类。',
         'detailRegion': '风格详情',
+        'actionsLabel': '风格操作',
       },
     };
 
@@ -347,6 +372,35 @@ window.__ModuleLoader__.load({
       }
     }
 
+    const CONTENT_CACHE = new Map();
+
+    async function fetchDesignMarkdown(style) {
+      if (!style) throw new Error('style is required');
+      if (CONTENT_CACHE.has(style.slug)) return CONTENT_CACHE.get(style.slug);
+      let response = null;
+      try {
+        response = await fetch(CONTENT_ENDPOINT + encodeURIComponent(style.slug), { cache: 'no-store' });
+      } catch (error) {
+        response = null;
+      }
+      if (!response || !response.ok) {
+        // Older host halves have no content route; fall back to the upstream raw file.
+        response = await fetch(style.url, { cache: 'no-store' });
+      }
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const text = await response.text();
+      CONTENT_CACHE.set(style.slug, text);
+      return text;
+    }
+
+    function buildAiPrompt(style, markdown, language) {
+      const label = style.name + ' / ' + style.slug;
+      if (language === 'zh') {
+        return '请遵循以下设计规范（风格：' + label + '）实现或改造页面，保持现有功能与信息架构，不要引入新的技术栈：\n\n' + markdown;
+      }
+      return 'Please implement or restyle the page using the following design specification (style: ' + label + '), keeping existing functionality and information architecture, without introducing a new tech stack:\n\n' + markdown;
+    }
+
     function categoryLabel(category, language) {
       if (!category) return '';
       return language === 'zh' ? category.zh : category.en;
@@ -396,6 +450,14 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function PromptGlyph(props) {
+      const size = (props && props.size) || 14;
+      return h('svg', iconProps(size),
+        h('path', { d: 'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-4 3.5V16h-.5A1.5 1.5 0 0 1 3 14.5z' }),
+        h('path', { d: 'M8 8h8M8 11.5h5' })
+      );
+    }
+
     function DownloadGlyph(props) {
       const size = (props && props.size) || 14;
       return h('svg', iconProps(size),
@@ -432,6 +494,7 @@ window.__ModuleLoader__.load({
   --dsp-accent-line: var(--dsw-alias-appearance-selected-border, rgba(79, 102, 223, 0.45));
   --dsp-hover: var(--dsw-alias-interactive-bg-hover, rgba(20, 20, 25, 0.05));
   --dsp-on-accent: var(--dsw-alias-label-on-color, #ffffff);
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -506,8 +569,10 @@ window.__ModuleLoader__.load({
 .dsp-action-row .dsp-btn { flex: 1 1 0; min-width: 0; padding: 0 8px; }
 .dsp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
 .dsp-btn:hover:not(:disabled) { border-color: var(--dsp-line-strong); background: var(--dsp-hover); }
+.dsp-btn-primary { border-color: var(--dsp-accent); background: var(--dsp-accent); color: var(--dsp-on-accent); }
+.dsp-btn-primary:hover:not(:disabled) { border-color: var(--dsp-accent); background: var(--dsp-accent); opacity: 0.9; }
 .dsp-btn:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
-.dsp-btn:disabled { cursor: default; }
+.dsp-btn:disabled { cursor: default; opacity: 0.55; }
 .dsp-download-error { margin: 0; padding: 9px 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsw-alias-state-error-secondary, rgba(190, 60, 60, 0.1)); color: var(--dsw-alias-state-error-primary, #a33); font-size: 11.5px; line-height: 1.5; }
 .dsp-detail-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 34px 24px; border: 1px dashed var(--dsp-line-strong); border-radius: 16px; text-align: center; color: var(--dsp-muted); }
 .dsp-detail-empty h2 { margin: 12px 0 0; color: var(--dsp-fg); font-size: 14px; font-weight: 600; }
@@ -517,6 +582,13 @@ window.__ModuleLoader__.load({
 .dsp-empty .dsp-empty-icon { width: 44px; height: 44px; border-radius: 13px; color: var(--dsp-faint); }
 .dsp-empty h3 { margin: 10px 0 0; color: var(--dsp-fg); font-size: 14px; font-weight: 600; }
 .dsp-empty p { margin: 0; color: var(--dsp-muted); font-size: 12px; }
+.dsp-toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 40px); padding: 9px 14px; border: 1px solid var(--dsp-line-strong); border-radius: 999px; background: var(--dsp-panel); color: var(--dsp-fg); font-size: 12.5px; line-height: 1.2; text-align: center; box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.dsp-modal { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 15, 20, 0.45); }
+.dsp-modal-card { display: flex; flex-direction: column; gap: 10px; width: min(680px, 100%); max-height: 86vh; padding: 18px; border: 1px solid var(--dsp-line); border-radius: 16px; background: var(--dsp-panel); color: var(--dsp-fg); box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.55); }
+.dsp-modal-title { margin: 0; font-size: 15px; font-weight: 600; }
+.dsp-modal-hint { margin: 0; color: var(--dsp-muted); font-size: 12px; line-height: 1.55; }
+.dsp-manual-textarea { width: 100%; min-height: 220px; flex: 1 1 auto; resize: vertical; padding: 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel-2); color: var(--dsp-fg); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 11.5px; line-height: 1.55; }
+.dsp-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 @media (max-width: 1040px) {
   .dsp-header { padding: 20px 22px 12px; }
   .dsp-content { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 14px 22px 20px; }
@@ -580,27 +652,44 @@ window.__ModuleLoader__.load({
       const [query, setQuery] = React.useState('');
       const [category, setCategory] = React.useState('all');
       const [viewingSlug, setViewingSlug] = React.useState(null);
-      const [copyState, setCopyState] = React.useState('idle');
+      const [copyFeedback, setCopyFeedback] = React.useState(null);
+      const [pendingCopy, setPendingCopy] = React.useState(null);
+      const [toast, setToast] = React.useState(null);
+      const [manualCopy, setManualCopy] = React.useState(null);
       const [downloadState, setDownloadState] = React.useState('idle');
       const [previewBroken, setPreviewBroken] = React.useState(false);
-      const copyTimer = React.useRef(null);
+      const toastTimer = React.useRef(null);
+      const feedbackTimer = React.useRef(null);
       const downloadTimer = React.useRef(null);
       const detailRef = React.useRef(null);
+      const manualTextareaRef = React.useRef(null);
 
       React.useEffect(function clearTimersOnUnmount() {
         return function cleanup() {
-          if (copyTimer.current) clearTimeout(copyTimer.current);
+          if (toastTimer.current) clearTimeout(toastTimer.current);
+          if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
           if (downloadTimer.current) clearTimeout(downloadTimer.current);
         };
       }, []);
 
       React.useEffect(function resetTransientState() {
-        setCopyState('idle');
+        setCopyFeedback(null);
+        setPendingCopy(null);
+        setToast(null);
+        setManualCopy(null);
         setDownloadState('idle');
         setPreviewBroken(false);
-        if (copyTimer.current) { clearTimeout(copyTimer.current); copyTimer.current = null; }
+        if (toastTimer.current) { clearTimeout(toastTimer.current); toastTimer.current = null; }
+        if (feedbackTimer.current) { clearTimeout(feedbackTimer.current); feedbackTimer.current = null; }
         if (downloadTimer.current) { clearTimeout(downloadTimer.current); downloadTimer.current = null; }
       }, [viewingSlug]);
+
+      React.useEffect(function focusManualCopyText() {
+        if (!manualCopy) return;
+        const node = manualTextareaRef.current;
+        if (node && typeof node.focus === 'function') node.focus();
+        if (node && typeof node.select === 'function') node.select();
+      }, [manualCopy]);
 
       React.useEffect(function revealDetailOnNarrowScreens() {
         if (!viewingSlug || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -644,24 +733,62 @@ window.__ModuleLoader__.load({
         setViewingSlug(style.slug);
       }
 
+      function showToast(message) {
+        setToast(message);
+        if (toastTimer.current) clearTimeout(toastTimer.current);
+        toastTimer.current = setTimeout(function clearToast() {
+          setToast(null);
+          toastTimer.current = null;
+        }, 2200);
+      }
+
+      function showFeedback(target, ok) {
+        setCopyFeedback({ target: target, ok: ok });
+        if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+        feedbackTimer.current = setTimeout(function clearFeedback() {
+          setCopyFeedback(null);
+          feedbackTimer.current = null;
+        }, ok ? 1800 : 3000);
+      }
+
       async function copyLink() {
         if (!viewed) return;
         const copied = await copyText(viewed.url);
-        setCopyState(copied ? 'ok' : 'fail');
-        if (copyTimer.current) clearTimeout(copyTimer.current);
-        copyTimer.current = setTimeout(function resetCopyState() {
-          setCopyState('idle');
-          copyTimer.current = null;
-        }, 1800);
+        showFeedback('link', copied);
+        if (copied) {
+          showToast(t('toast.copiedLink'));
+        } else {
+          showToast(t('toast.copyFailed'));
+          setManualCopy({ text: viewed.url });
+        }
+      }
+
+      async function copyDesign(kind) {
+        if (!viewed || pendingCopy) return;
+        setPendingCopy(kind);
+        try {
+          const markdown = await fetchDesignMarkdown(viewed);
+          const text = kind === 'prompt' ? buildAiPrompt(viewed, markdown, language) : markdown;
+          const copied = await copyText(text);
+          showFeedback(kind, copied);
+          if (copied) {
+            showToast(t(kind === 'prompt' ? 'toast.copiedPrompt' : 'toast.copiedBody'));
+          } else {
+            showToast(t('toast.copyFailed'));
+            setManualCopy({ text: text });
+          }
+        } catch (error) {
+          showToast(t('contentError'));
+        } finally {
+          setPendingCopy(null);
+        }
       }
 
       async function downloadDesign() {
         if (!viewed || downloadState === 'working') return;
         setDownloadState('working');
         try {
-          const response = await fetch(viewed.url, { cache: 'no-store' });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          const text = await response.text();
+          const text = await fetchDesignMarkdown(viewed);
           const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
           const href = URL.createObjectURL(blob);
           const anchor = document.createElement('a');
@@ -779,7 +906,13 @@ window.__ModuleLoader__.load({
       let detail;
       if (viewed) {
         const viewedCategory = CATEGORY_BY_KEY[viewed.category];
-        const copyLabel = copyState === 'ok' ? t('copied') : copyState === 'fail' ? t('copyFailed') : t('copyLink');
+        const linkCopied = copyFeedback && copyFeedback.target === 'link' && copyFeedback.ok;
+        const linkFailed = copyFeedback && copyFeedback.target === 'link' && !copyFeedback.ok;
+        const bodyCopied = copyFeedback && copyFeedback.target === 'body' && copyFeedback.ok;
+        const promptCopied = copyFeedback && copyFeedback.target === 'prompt' && copyFeedback.ok;
+        const copyLabel = linkCopied ? t('copied') : linkFailed ? t('copyFailed') : t('copyLink');
+        const bodyLabel = pendingCopy === 'body' ? t('loading') : bodyCopied ? t('copied') : t('copyBody');
+        const promptLabel = pendingCopy === 'prompt' ? t('loading') : promptCopied ? t('copied') : t('copyPrompt');
         const downloadLabel = downloadState === 'working' ? t('downloading') : downloadState === 'done' ? t('downloaded') : t('download');
         detail = h('aside', { ref: detailRef, className: 'dsp-detail has-view', 'aria-label': t('detailRegion') },
           h('div', { className: 'dsp-detail-card' },
@@ -807,7 +940,27 @@ window.__ModuleLoader__.load({
             h('p', { className: 'dsp-description' }, viewed.description),
             h('div', { className: 'dsp-section-label' }, t('rawLink')),
             h('a', { className: 'dsp-url', href: viewed.url, target: '_blank', rel: 'noreferrer noopener' }, viewed.url),
-            h('div', { className: 'dsp-actions' },
+            h('div', { className: 'dsp-actions', role: 'group', 'aria-label': t('actionsLabel') },
+              h('div', { className: 'dsp-action-row' },
+                h('button', {
+                  type: 'button',
+                  className: 'dsp-btn',
+                  disabled: pendingCopy !== null,
+                  onClick: function copyBody() { copyDesign('body'); },
+                },
+                  h(CopyGlyph, { size: 14 }),
+                  bodyLabel
+                ),
+                h('button', {
+                  type: 'button',
+                  className: 'dsp-btn dsp-btn-primary',
+                  disabled: pendingCopy !== null,
+                  onClick: function copyPrompt() { copyDesign('prompt'); },
+                },
+                  h(PromptGlyph, { size: 14 }),
+                  promptLabel
+                )
+              ),
               h('div', { className: 'dsp-action-row' },
                 h('button', { type: 'button', className: 'dsp-btn', onClick: copyLink },
                   h(CopyGlyph, { size: 14 }),
@@ -842,7 +995,35 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'dsp-root' },
         h('style', null, CSS),
         header,
-        h('main', { className: 'dsp-content' }, list, detail)
+        h('main', { className: 'dsp-content' }, list, detail),
+        toast
+          ? h('div', { className: 'dsp-toast', role: 'status', 'aria-live': 'polite' }, toast)
+          : null,
+        manualCopy
+          ? h('div', {
+              className: 'dsp-modal',
+              role: 'dialog',
+              'aria-modal': 'true',
+              'aria-label': t('manualCopyTitle'),
+              onClick: function closeOnBackdrop(event) { if (event.target === event.currentTarget) setManualCopy(null); },
+            },
+              h('div', { className: 'dsp-modal-card' },
+                h('h3', { className: 'dsp-modal-title' }, t('manualCopyTitle')),
+                h('p', { className: 'dsp-modal-hint' }, t('manualCopyHint')),
+                h('textarea', {
+                  ref: manualTextareaRef,
+                  className: 'dsp-manual-textarea',
+                  readOnly: true,
+                  value: manualCopy.text,
+                  rows: 12,
+                  onFocus: function selectAll(event) { if (event.target && typeof event.target.select === 'function') event.target.select(); },
+                }),
+                h('div', { className: 'dsp-modal-actions' },
+                  h('button', { type: 'button', className: 'dsp-btn', onClick: function closeManualCopy() { setManualCopy(null); } }, t('manualCopyClose'))
+                )
+              )
+            )
+          : null
       );
     }
 
