@@ -211,7 +211,7 @@ window.__ModuleLoader__.load({
       en: {
         'panel.label': 'Design Style Picker',
         'title': 'Design Style Picker',
-        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, or download the file.',
+        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, download the file, or compare two styles side by side.',
         'searchPlaceholder': 'Search styles, slugs, or traits…',
         'searchLabel': 'Search design styles',
         'clearSearch': 'Clear search',
@@ -247,11 +247,36 @@ window.__ModuleLoader__.load({
         'emptySearch.body': 'Try a different keyword or category.',
         'detailRegion': 'Style details',
         'actionsLabel': 'Style actions',
+        'compareAdd': 'Add to compare',
+        'compareRemove': 'Remove from compare',
+        'compareAddLabel': 'Add {name} to compare',
+        'compareRemoveLabel': 'Remove {name} from compare',
+        'compareBarLabel': 'Compare bar',
+        'compareSlotLabel': 'Compare slot {index}',
+        'compareSlotEmpty': 'Empty slot',
+        'compareNeedTwo': 'Pick one more style to compare',
+        'compareStart': 'Compare',
+        'compareClear': 'Clear compare',
+        'compareSwap': 'Swap order',
+        'compareExit': 'Back to detail',
+        'compareTitle': 'Compare',
+        'compareViewLabel': 'Compare view',
+        'compareReplace': 'Replace',
+        'compareReplaceLabel': 'Replace {name}',
+        'compareRemoveButton': 'Remove',
+        'compareReplacing': 'Click a card on the left to replace {name}.',
+        'compareReplaceCancel': 'Cancel',
+        'comparePalette': 'Palette',
+        'comparePaletteLabel': '{name} color palette',
+        'toast.compareAdded': 'Added to compare: {name}',
+        'toast.compareRemoved': 'Removed from compare: {name}',
+        'toast.compareReplaced': 'Replaced with: {name}',
+        'toast.compareFull': 'You can compare up to 2 styles. Remove one first.',
       },
       zh: {
         'panel.label': '设计风格挑选器',
         'title': '设计风格挑选器',
-        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，也可下载文件。',
+        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，下载文件，或把两个风格并排对比。',
         'searchPlaceholder': '搜索风格、slug 或特征…',
         'searchLabel': '搜索设计风格',
         'clearSearch': '清除搜索',
@@ -287,6 +312,31 @@ window.__ModuleLoader__.load({
         'emptySearch.body': '试试其他关键词或分类。',
         'detailRegion': '风格详情',
         'actionsLabel': '风格操作',
+        'compareAdd': '加入对比',
+        'compareRemove': '移出对比',
+        'compareAddLabel': '将 {name} 加入对比',
+        'compareRemoveLabel': '将 {name} 移出对比',
+        'compareBarLabel': '对比栏',
+        'compareSlotLabel': '对比槽位 {index}',
+        'compareSlotEmpty': '空位',
+        'compareNeedTwo': '再选一个风格进行对比',
+        'compareStart': '开始对比',
+        'compareClear': '清空对比',
+        'compareSwap': '交换位置',
+        'compareExit': '返回详情',
+        'compareTitle': '对比',
+        'compareViewLabel': '对比视图',
+        'compareReplace': '替换',
+        'compareReplaceLabel': '替换 {name}',
+        'compareRemoveButton': '移除',
+        'compareReplacing': '点击左侧卡片替换：{name}',
+        'compareReplaceCancel': '取消替换',
+        'comparePalette': '色板',
+        'comparePaletteLabel': '{name} 的色板',
+        'toast.compareAdded': '已加入对比：{name}',
+        'toast.compareRemoved': '已移出对比：{name}',
+        'toast.compareReplaced': '已替换为：{name}',
+        'toast.compareFull': '最多同时对比 2 个风格，请先移除一个',
       },
     };
 
@@ -401,6 +451,60 @@ window.__ModuleLoader__.load({
       return 'Please implement or restyle the page using the following design specification (style: ' + label + '), keeping existing functionality and information architecture, without introducing a new tech stack:\n\n' + markdown;
     }
 
+    function extractPalette(markdown) {
+      const text = String(markdown || '');
+      const colors = [];
+      const seen = Object.create(null);
+      function pushColor(key, hex) {
+        const upper = String(hex || '').toUpperCase();
+        if (!upper.length || upper.slice(0, 1) !== '#') return;
+        if (seen[upper]) return;
+        seen[upper] = true;
+        colors.push({ key: key || '', hex: upper });
+      }
+      const front = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+      if (front) {
+        const lines = front[1].split(/\r?\n/);
+        let inColors = false;
+        for (let i = 0; i < lines.length; i += 1) {
+          const line = lines[i];
+          if (/^\S/.test(line)) {
+            inColors = /^colors\s*:/.test(line);
+            continue;
+          }
+          if (!inColors) continue;
+          const pair = line.match(/^\s+([A-Za-z0-9_.-]+)\s*:\s*["']?(#[0-9A-Fa-f]{3,8})["']?\s*$/);
+          if (pair) {
+            pushColor(pair[1], pair[2]);
+            continue;
+          }
+          const inline = line.match(/#[0-9A-Fa-f]{6}\b/);
+          if (inline) pushColor('', inline[0]);
+        }
+      }
+      if (colors.length === 0) {
+        const matches = text.match(/#[0-9A-Fa-f]{6}\b/g) || [];
+        for (let i = 0; i < matches.length; i += 1) pushColor('', matches[i]);
+      }
+      const scored = colors.map(function scoreColor(entry, index) {
+        const key = entry.key.toLowerCase();
+        let weight = 30;
+        if (key === 'primary') weight = 100;
+        else if (key === 'accent' || key === 'brand' || key === 'secondary') weight = 85;
+        else if (/^accent|^brand|^secondary/.test(key)) weight = 70;
+        else if (key === 'canvas' || key === 'background' || key === 'bg' || key === 'page') weight = 80;
+        else if (/canvas|background/.test(key)) weight = 55;
+        else if (key === 'ink' || key === 'text' || key === 'foreground') weight = 75;
+        else if (key === 'body' || key === 'muted') weight = 45;
+        else if (/^surface/.test(key)) weight = 50;
+        else if (/^on-/.test(key)) weight = 10;
+        if (/disabled|active|hover|focus/.test(key)) weight -= 25;
+        return { entry: entry, weight: weight, order: index };
+      });
+      scored.sort(function byScore(a, b) { return b.weight - a.weight || a.order - b.order; });
+      return scored.slice(0, 5).map(function entryOf(item) { return item.entry; });
+    }
+
     function categoryLabel(category, language) {
       if (!category) return '';
       return language === 'zh' ? category.zh : category.en;
@@ -447,6 +551,14 @@ window.__ModuleLoader__.load({
       return h('svg', iconProps(size),
         h('rect', { x: 9, y: 9, width: 11, height: 11, rx: 2.5 }),
         h('path', { d: 'M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5' })
+      );
+    }
+
+    function CompareGlyph(props) {
+      const size = (props && props.size) || 14;
+      return h('svg', iconProps(size),
+        h('rect', { x: 3.5, y: 4, width: 7, height: 16, rx: 1.8 }),
+        h('rect', { x: 13.5, y: 4, width: 7, height: 16, rx: 1.8 })
       );
     }
 
@@ -512,7 +624,7 @@ window.__ModuleLoader__.load({
 .dsp-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1; }
 .dsp-eyebrow-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--dsp-accent); transform: rotate(45deg); }
 .dsp-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
-.dsp-sub { margin: 7px 0 0; max-width: 66ch; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; }
+.dsp-sub { margin: 7px 0 0; max-width: none; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dsp-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-width: 0; }
 .dsp-search { position: relative; flex: 0 1 290px; min-width: 210px; }
 .dsp-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; color: var(--dsp-faint); pointer-events: none; }
@@ -547,6 +659,14 @@ window.__ModuleLoader__.load({
 .dsp-card-name { max-width: 100%; color: var(--dsp-fg); font-size: 13.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
 .dsp-card-slug { max-width: 100%; color: var(--dsp-faint); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .dsp-card-desc { margin-top: 4px; color: var(--dsp-muted); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dsp-card-wrap { position: relative; display: flex; }
+.dsp-card-wrap .dsp-card { flex: 1 1 auto; height: 100%; }
+.dsp-card-name { padding-right: 24px; }
+.dsp-card-compare { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--dsp-line); border-radius: 8px; background: var(--dsp-panel); color: var(--dsp-muted); cursor: pointer; opacity: 0; transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+.dsp-card-wrap:hover .dsp-card-compare, .dsp-card-wrap:focus-within .dsp-card-compare, .dsp-card-compare.is-active { opacity: 1; }
+.dsp-card-compare:hover { color: var(--dsp-fg); border-color: var(--dsp-line-strong); }
+.dsp-card-compare.is-active { color: var(--dsp-accent); border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); }
+.dsp-card-compare:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
 .dsp-detail { position: relative; min-height: 0; overflow-y: auto; padding-right: 2px; overscroll-behavior: contain; }
 .dsp-detail-card { position: sticky; top: 0; padding: 18px 18px 16px; border: 1px solid var(--dsp-line); border-radius: 16px; background: var(--dsp-panel); box-shadow: 0 12px 32px -26px rgba(0, 0, 0, 0.45); }
 .dsp-detail-head { display: flex; align-items: flex-start; gap: 12px; }
@@ -559,6 +679,8 @@ window.__ModuleLoader__.load({
 .dsp-detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; }
 .dsp-detail-slug { color: var(--dsp-faint); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .dsp-cat-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border: 1px solid var(--dsp-line); border-radius: 999px; background: var(--dsp-panel-2); color: var(--dsp-muted); font-size: 10.5px; line-height: 1; white-space: nowrap; }
+.dsp-compare-toggle { height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; gap: 5px; }
+.dsp-compare-toggle.is-active { border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); color: var(--dsp-accent); }
 .dsp-section-label { margin: 16px 0 6px; color: var(--dsp-faint); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; }
 .dsp-description { margin: 0; color: var(--dsp-fg); font-size: 13px; line-height: 1.65; }
 .dsp-url { display: block; padding: 9px 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel-2); color: var(--dsp-muted); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.55; overflow-wrap: anywhere; word-break: break-word; text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
@@ -589,12 +711,46 @@ window.__ModuleLoader__.load({
 .dsp-modal-hint { margin: 0; color: var(--dsp-muted); font-size: 12px; line-height: 1.55; }
 .dsp-manual-textarea { width: 100%; min-height: 220px; flex: 1 1 auto; resize: vertical; padding: 10px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel-2); color: var(--dsp-fg); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 11.5px; line-height: 1.55; }
 .dsp-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dsp-btn-sm { height: 30px; padding: 0 11px; border-radius: 8px; font-size: 12px; }
+.dsp-compare-bar { flex: none; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 30px; border-top: 1px solid var(--dsp-line); background: var(--dsp-panel); }
+.dsp-compare-slots { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dsp-compare-slot { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; height: 30px; padding: 0 5px 0 11px; border: 1px solid var(--dsp-line); border-radius: 999px; background: var(--dsp-panel-2); font-size: 12px; line-height: 1; }
+.dsp-compare-slot.is-empty { padding: 0 12px; border-style: dashed; background: transparent; color: var(--dsp-faint); }
+.dsp-compare-slot-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.dsp-compare-slot-remove { display: grid; place-items: center; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--dsp-muted); cursor: pointer; }
+.dsp-compare-slot-remove:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
+.dsp-compare-slot-remove:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 1px; }
+.dsp-compare-need { color: var(--dsp-muted); font-size: 12px; }
+.dsp-compare-bar-actions { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.dsp-replace-note { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--dsp-accent-line); border-radius: 10px; background: var(--dsp-accent-soft); color: var(--dsp-fg); font-size: 12px; line-height: 1.4; }
+.dsp-replace-text { flex: 1 1 auto; min-width: 0; }
+.dsp-compare-card { padding: 16px 14px 14px; }
+.dsp-compare-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.dsp-compare-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.dsp-compare-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dsp-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dsp-compare-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px; border: 1px solid var(--dsp-line); border-radius: 12px; background: var(--dsp-bg); }
+.dsp-compare-col .dsp-preview { margin: 0; border-radius: 9px; }
+.dsp-compare-name { margin: 2px 0 0; font-size: 13px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.dsp-compare-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.dsp-compare-desc { margin: 0; color: var(--dsp-muted); font-size: 11.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.dsp-palette { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.dsp-palette-label { margin-right: 2px; color: var(--dsp-faint); font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.dsp-palette-swatch { flex: none; width: 16px; height: 16px; border: 1px solid var(--dsp-line-strong); border-radius: 50%; }
+.dsp-compare-foot { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+.dsp-compare-actions { display: flex; gap: 6px; margin-top: 0; }
+.dsp-compare-actions .dsp-btn { flex: 1 1 0; min-width: 0; height: 30px; padding: 0 6px; font-size: 11.5px; }
+.dsp-compare-placeholder { display: flex; align-items: center; justify-content: center; min-height: 160px; padding: 12px; border: 1px dashed var(--dsp-line-strong); border-radius: 12px; color: var(--dsp-muted); font-size: 11.5px; line-height: 1.5; text-align: center; }
+@media (hover: none) {
+  .dsp-card-compare { opacity: 1; }
+}
 @media (max-width: 1040px) {
   .dsp-header { padding: 20px 22px 12px; }
   .dsp-content { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 14px 22px 20px; }
   .dsp-toolbar { flex-wrap: wrap; row-gap: 8px; }
   .dsp-search { flex-basis: 260px; }
   .dsp-cats { flex-basis: 100%; order: 3; }
+  .dsp-compare-bar { padding: 10px 22px; }
 }
 @media (max-width: 880px) {
   .dsp-root { height: auto; min-height: 100%; overflow: visible; }
@@ -609,10 +765,13 @@ window.__ModuleLoader__.load({
   .dsp-detail-card { position: static; }
   .dsp-group-head { position: static; padding-top: 2px; }
   .dsp-grid { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 8px; }
+  .dsp-compare-bar { padding: 10px 18px; }
+  .dsp-compare-bar-actions { margin-left: 0; }
 }
 @media (max-width: 520px) {
   .dsp-grid { grid-template-columns: 1fr; }
   .dsp-card { min-height: 0; }
+  .dsp-compare-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .dsp-root * { transition: none !important; scroll-behavior: auto !important; }
@@ -657,7 +816,11 @@ window.__ModuleLoader__.load({
       const [toast, setToast] = React.useState(null);
       const [manualCopy, setManualCopy] = React.useState(null);
       const [downloadState, setDownloadState] = React.useState('idle');
-      const [previewBroken, setPreviewBroken] = React.useState(false);
+      const [compareSlugs, setCompareSlugs] = React.useState([]);
+      const [compareOpen, setCompareOpen] = React.useState(false);
+      const [replaceSlot, setReplaceSlot] = React.useState(null);
+      const [palettes, setPalettes] = React.useState({});
+      const [brokenPreviews, setBrokenPreviews] = React.useState({});
       const toastTimer = React.useRef(null);
       const feedbackTimer = React.useRef(null);
       const downloadTimer = React.useRef(null);
@@ -678,7 +841,6 @@ window.__ModuleLoader__.load({
         setToast(null);
         setManualCopy(null);
         setDownloadState('idle');
-        setPreviewBroken(false);
         if (toastTimer.current) { clearTimeout(toastTimer.current); toastTimer.current = null; }
         if (feedbackTimer.current) { clearTimeout(feedbackTimer.current); feedbackTimer.current = null; }
         if (downloadTimer.current) { clearTimeout(downloadTimer.current); downloadTimer.current = null; }
@@ -699,6 +861,49 @@ window.__ModuleLoader__.load({
           node.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
       }, [viewingSlug]);
+
+      const compareKey = compareSlugs.join('|');
+
+      React.useEffect(function loadComparePalettes() {
+        if (!compareOpen) return undefined;
+        let cancelled = false;
+        compareSlugs.forEach(function loadPalette(slug) {
+          if (palettes[slug]) return;
+          const style = STYLE_BY_SLUG[slug];
+          if (!style) return;
+          fetchDesignMarkdown(style).then(function applyPalette(markdown) {
+            if (cancelled) return;
+            const palette = extractPalette(markdown);
+            setPalettes(function put(prev) {
+              if (prev[slug]) return prev;
+              const next = Object.assign({}, prev);
+              next[slug] = palette;
+              return next;
+            });
+          }).catch(function markPaletteFailed() {
+            if (cancelled) return;
+            setPalettes(function put(prev) {
+              if (prev[slug]) return prev;
+              const next = Object.assign({}, prev);
+              next[slug] = [];
+              return next;
+            });
+          });
+        });
+        return function cancelPaletteLoad() { cancelled = true; };
+      }, [compareOpen, compareKey]);
+
+      React.useEffect(function cancelReplaceOnEscape() {
+        if (replaceSlot === null) return undefined;
+        if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return undefined;
+        function onKeyDown(event) {
+          if (event && event.key === 'Escape') setReplaceSlot(null);
+        }
+        window.addEventListener('keydown', onKeyDown);
+        return function cleanupKeyDown() {
+          if (typeof window.removeEventListener === 'function') window.removeEventListener('keydown', onKeyDown);
+        };
+      }, [replaceSlot]);
 
       const filteredStyles = React.useMemo(function filterStyles() {
         const needle = query.trim().toLowerCase();
@@ -728,9 +933,112 @@ window.__ModuleLoader__.load({
       }, [t, language]);
 
       const viewed = viewingSlug ? STYLE_BY_SLUG[viewingSlug] : null;
+      const viewedInCompare = viewed ? compareSlugs.indexOf(viewed.slug) !== -1 : false;
+      const comparing = compareOpen && compareSlugs.length > 0;
 
       function openDetail(style) {
         setViewingSlug(style.slug);
+        setCompareOpen(false);
+        setReplaceSlot(null);
+      }
+
+      function markPreviewBroken(slug) {
+        setBrokenPreviews(function put(prev) {
+          if (prev[slug]) return prev;
+          const next = Object.assign({}, prev);
+          next[slug] = true;
+          return next;
+        });
+      }
+
+      function toggleCompare(style) {
+        if (!style) return;
+        if (compareSlugs.indexOf(style.slug) !== -1) {
+          removeFromCompare(style.slug);
+          return;
+        }
+        if (compareSlugs.length >= 2) {
+          showToast(t('toast.compareFull'));
+          return;
+        }
+        setCompareSlugs(compareSlugs.concat(style.slug));
+        showToast(t('toast.compareAdded', { name: style.name }));
+      }
+
+      function removeFromCompare(slug) {
+        const style = STYLE_BY_SLUG[slug];
+        const next = compareSlugs.filter(function keep(item) { return item !== slug; });
+        setCompareSlugs(next);
+        setReplaceSlot(null);
+        if (compareOpen) {
+          setCompareOpen(false);
+          setViewingSlug(next.length ? next[0] : null);
+        } else if (style) {
+          showToast(t('toast.compareRemoved', { name: style.name }));
+        }
+      }
+
+      function clearCompare() {
+        setCompareSlugs([]);
+        setReplaceSlot(null);
+        if (compareOpen) {
+          setCompareOpen(false);
+          setViewingSlug(null);
+        }
+      }
+
+      function openCompare() {
+        if (compareSlugs.length < 2) return;
+        setReplaceSlot(null);
+        setCompareOpen(true);
+      }
+
+      function exitCompare() {
+        setReplaceSlot(null);
+        setCompareOpen(false);
+        if (!viewingSlug && compareSlugs.length) setViewingSlug(compareSlugs[0]);
+      }
+
+      function swapCompare() {
+        if (compareSlugs.length < 2) return;
+        setCompareSlugs(compareSlugs.slice().reverse());
+        setReplaceSlot(null);
+      }
+
+      function startReplace(index) {
+        setReplaceSlot(index);
+      }
+
+      function cancelReplace() {
+        setReplaceSlot(null);
+      }
+
+      function replaceSlotWith(style) {
+        if (replaceSlot === null || !style) return;
+        const index = replaceSlot;
+        const other = index === 0 ? 1 : 0;
+        const next = compareSlugs.slice();
+        if (next[index] === style.slug) {
+          setReplaceSlot(null);
+          return;
+        }
+        if (next[other] === style.slug) {
+          next[other] = next[index];
+          next[index] = style.slug;
+        } else {
+          next[index] = style.slug;
+        }
+        setCompareSlugs(next);
+        setReplaceSlot(null);
+        showToast(t('toast.compareReplaced', { name: style.name }));
+      }
+
+      function selectCard(style) {
+        if (compareOpen && replaceSlot !== null) {
+          replaceSlotWith(style);
+          return;
+        }
+        openDetail(style);
       }
 
       function showToast(message) {
@@ -820,7 +1128,7 @@ window.__ModuleLoader__.load({
               'awesome-design-md'
             ),
             h('h1', { className: 'dsp-title' }, t('title')),
-            h('p', { className: 'dsp-sub' }, t('subtitle', { count: STYLE_LIST.length }))
+            h('p', { className: 'dsp-sub', title: t('subtitle', { count: STYLE_LIST.length }) }, t('subtitle', { count: STYLE_LIST.length }))
           ),
         ),
         h('div', { className: 'dsp-toolbar' },
@@ -879,24 +1187,45 @@ window.__ModuleLoader__.load({
               ),
               h('div', { className: 'dsp-grid' },
                 group.styles.map(function renderCard(style) {
-                  const isViewing = style.slug === viewingSlug;
-                  return h('button', {
-                    key: style.slug,
-                    type: 'button',
-                    className: 'dsp-card' + (isViewing ? ' is-viewing' : ''),
-                    'aria-pressed': isViewing,
-                    onClick: function selectStyle() { openDetail(style); },
-                  },
-                  h('span', { className: 'dsp-card-name' }, style.name),
-                  h('code', { className: 'dsp-card-slug' }, style.slug),
-                  h('span', { className: 'dsp-card-desc' }, style.description)
+                  const isViewing = style.slug === viewingSlug && !comparing;
+                  const isCompared = compareSlugs.indexOf(style.slug) !== -1;
+                  const compareLabel = isCompared
+                    ? t('compareRemoveLabel', { name: style.name })
+                    : t('compareAddLabel', { name: style.name });
+                  return h('div', { key: style.slug, className: 'dsp-card-wrap' },
+                    h('button', {
+                      type: 'button',
+                      className: 'dsp-card' + (isViewing ? ' is-viewing' : ''),
+                      'aria-pressed': isViewing,
+                      onClick: function selectStyle() { selectCard(style); },
+                    },
+                    h('span', { className: 'dsp-card-name' }, style.name),
+                    h('code', { className: 'dsp-card-slug' }, style.slug),
+                    h('span', { className: 'dsp-card-desc' }, style.description)
+                    ),
+                    h('button', {
+                      type: 'button',
+                      className: 'dsp-card-compare' + (isCompared ? ' is-active' : ''),
+                      'aria-pressed': isCompared,
+                      'aria-label': compareLabel,
+                      title: compareLabel,
+                      onClick: function toggleCardCompare() { toggleCompare(style); },
+                    }, h(CompareGlyph, { size: 14 }))
                   );
                 })
               )
             );
           });
 
+      const replacingStyle = compareOpen && replaceSlot !== null && compareSlugs[replaceSlot] ? STYLE_BY_SLUG[compareSlugs[replaceSlot]] : null;
       const list = h('div', { className: 'dsp-list' },
+        replacingStyle
+          ? h('div', { className: 'dsp-replace-note', role: 'status' },
+              h(CompareGlyph, { size: 14 }),
+              h('span', { className: 'dsp-replace-text' }, t('compareReplacing', { name: replacingStyle.name })),
+              h('button', { type: 'button', className: 'dsp-btn dsp-btn-sm', onClick: cancelReplace }, t('compareReplaceCancel'))
+            )
+          : null,
         isFiltered && groups.length > 0
           ? h('p', { className: 'dsp-result-note' }, t('results', { count: filteredStyles.length }))
           : null,
@@ -904,7 +1233,68 @@ window.__ModuleLoader__.load({
       );
 
       let detail;
-      if (viewed) {
+      if (comparing) {
+        detail = h('aside', { ref: detailRef, className: 'dsp-detail has-view is-compare', 'aria-label': t('compareViewLabel') },
+          h('div', { className: 'dsp-detail-card dsp-compare-card' },
+            h('div', { className: 'dsp-compare-head' },
+              h('h2', { className: 'dsp-compare-title' }, t('compareTitle')),
+              h('div', { className: 'dsp-compare-controls' },
+                h('button', { type: 'button', className: 'dsp-btn dsp-btn-sm', disabled: compareSlugs.length < 2, onClick: swapCompare }, t('compareSwap')),
+                h('button', { type: 'button', className: 'dsp-btn dsp-btn-sm', onClick: clearCompare }, t('compareClear')),
+                h('button', { type: 'button', className: 'dsp-btn dsp-btn-sm', onClick: exitCompare }, t('compareExit'))
+              )
+            ),
+            h('div', { className: 'dsp-compare-grid' },
+              [0, 1].map(function renderCompareColumn(index) {
+                const slug = compareSlugs[index];
+                const style = slug ? STYLE_BY_SLUG[slug] : null;
+                if (!style) {
+                  return h('div', { key: 'compare-empty-' + index, className: 'dsp-compare-placeholder' }, t('compareNeedTwo'));
+                }
+                const cat = CATEGORY_BY_KEY[style.category];
+                const palette = palettes[style.slug] || [];
+                return h('div', { key: 'compare-col-' + style.slug, className: 'dsp-compare-col' },
+                  brokenPreviews[style.slug]
+                    ? h('div', { className: 'dsp-preview dsp-preview-fallback' }, t('previewFailed'))
+                    : h('div', { className: 'dsp-preview' },
+                        h('img', {
+                          src: '/design-style-picker/preview?slug=' + encodeURIComponent(style.slug),
+                          alt: t('previewAlt', { name: style.name }),
+                          loading: 'lazy',
+                          onError: function markComparePreviewBroken() { markPreviewBroken(style.slug); },
+                        })
+                      ),
+                  h('h3', { className: 'dsp-compare-name' }, style.name),
+                  h('div', { className: 'dsp-compare-meta' },
+                    h('code', { className: 'dsp-detail-slug' }, style.slug),
+                    h('span', { className: 'dsp-cat-badge' }, categoryLabel(cat, language))
+                  ),
+                  h('p', { className: 'dsp-compare-desc' }, style.description),
+                  h('div', { className: 'dsp-compare-foot' },
+                    palette.length > 0
+                      ? h('div', { className: 'dsp-palette', role: 'img', 'aria-label': t('comparePaletteLabel', { name: style.name }) },
+                          h('span', { className: 'dsp-palette-label', 'aria-hidden': true }, t('comparePalette')),
+                          palette.map(function renderSwatch(item, swatchIndex) {
+                            return h('span', {
+                              key: item.hex + '-' + swatchIndex,
+                              className: 'dsp-palette-swatch',
+                              style: { background: item.hex },
+                              title: (item.key ? item.key + ' ' : '') + item.hex,
+                            });
+                          })
+                        )
+                      : null,
+                    h('div', { className: 'dsp-compare-actions' },
+                      h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareReplaceLabel', { name: style.name }), onClick: function replaceThis() { startReplace(index); } }, t('compareReplace')),
+                      h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareRemoveLabel', { name: style.name }), onClick: function removeThis() { removeFromCompare(style.slug); } }, t('compareRemoveButton'))
+                    )
+                  )
+                );
+              })
+            )
+          )
+        );
+      } else if (viewed) {
         const viewedCategory = CATEGORY_BY_KEY[viewed.category];
         const linkCopied = copyFeedback && copyFeedback.target === 'link' && copyFeedback.ok;
         const linkFailed = copyFeedback && copyFeedback.target === 'link' && !copyFeedback.ok;
@@ -922,18 +1312,27 @@ window.__ModuleLoader__.load({
                 h('h2', { className: 'dsp-detail-name' }, viewed.name),
                 h('div', { className: 'dsp-detail-meta' },
                   h('code', { className: 'dsp-detail-slug' }, viewed.slug),
-                  h('span', { className: 'dsp-cat-badge' }, categoryLabel(viewedCategory, language))
+                  h('span', { className: 'dsp-cat-badge' }, categoryLabel(viewedCategory, language)),
+                  h('button', {
+                    type: 'button',
+                    className: 'dsp-btn dsp-compare-toggle' + (viewedInCompare ? ' is-active' : ''),
+                    'aria-pressed': viewedInCompare,
+                    'aria-label': viewedInCompare
+                      ? t('compareRemoveLabel', { name: viewed.name })
+                      : t('compareAddLabel', { name: viewed.name }),
+                    onClick: function toggleViewedCompare() { toggleCompare(viewed); },
+                  }, h(CompareGlyph, { size: 13 }), viewedInCompare ? t('compareRemove') : t('compareAdd'))
                 )
               )
             ),
-            previewBroken
+            brokenPreviews[viewed.slug]
               ? h('div', { className: 'dsp-preview dsp-preview-fallback' }, t('previewFailed'))
               : h('div', { className: 'dsp-preview' },
                   h('img', {
                     src: '/design-style-picker/preview?slug=' + encodeURIComponent(viewed.slug),
                     alt: t('previewAlt', { name: viewed.name }),
                     loading: 'lazy',
-                    onError: function markPreviewBroken() { setPreviewBroken(true); },
+                    onError: function markViewedPreviewBroken() { markPreviewBroken(viewed.slug); },
                   })
                 ),
             h('div', { className: 'dsp-section-label' }, t('about')),
@@ -995,7 +1394,43 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'dsp-root' },
         h('style', null, CSS),
         header,
-        h('main', { className: 'dsp-content' }, list, detail),
+        h('main', { className: 'dsp-content' + (comparing ? ' is-comparing' : '') }, list, detail),
+        compareSlugs.length > 0
+          ? h('div', { className: 'dsp-compare-bar', role: 'region', 'aria-label': t('compareBarLabel') },
+              h('div', { className: 'dsp-compare-slots', role: 'group' },
+                [0, 1].map(function renderCompareSlot(index) {
+                  const slug = compareSlugs[index];
+                  const style = slug ? STYLE_BY_SLUG[slug] : null;
+                  if (!style) {
+                    return h('div', { key: 'compare-slot-empty-' + index, className: 'dsp-compare-slot is-empty', role: 'group', 'aria-label': t('compareSlotLabel', { index: index + 1 }) }, t('compareSlotEmpty'));
+                  }
+                  return h('div', { key: 'compare-slot-' + style.slug, className: 'dsp-compare-slot', role: 'group', 'aria-label': t('compareSlotLabel', { index: index + 1 }) },
+                    h('span', { className: 'dsp-compare-slot-name' }, style.name),
+                    h('button', {
+                      type: 'button',
+                      className: 'dsp-compare-slot-remove',
+                      'aria-label': t('compareRemoveLabel', { name: style.name }),
+                      title: t('compareRemoveLabel', { name: style.name }),
+                      onClick: function removeCompareSlot() { removeFromCompare(style.slug); },
+                    }, h(CloseGlyph, { size: 10 }))
+                  );
+                }),
+                compareSlugs.length === 1
+                  ? h('span', { className: 'dsp-compare-need', role: 'status' }, t('compareNeedTwo'))
+                  : null
+              ),
+              h('div', { className: 'dsp-compare-bar-actions' },
+                h('button', {
+                  type: 'button',
+                  className: 'dsp-btn dsp-btn-sm dsp-btn-primary',
+                  disabled: compareSlugs.length < 2,
+                  'aria-pressed': compareOpen,
+                  onClick: openCompare,
+                }, h(CompareGlyph, { size: 14 }), t('compareStart')),
+                h('button', { type: 'button', className: 'dsp-btn dsp-btn-sm', onClick: clearCompare }, t('compareClear'))
+              )
+            )
+          : null,
         toast
           ? h('div', { className: 'dsp-toast', role: 'status', 'aria-live': 'polite' }, toast)
           : null,

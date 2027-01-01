@@ -1,7 +1,23 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2027-01-01
 
+- S2: **side-by-side compare view** for up to two styles.
+  - Compare tray at the bottom holds two slots (remove button on each; an empty
+    slot and a "pick one more style" hint while only one style is selected).
+  - Every style card gets a `+` compare toggle (visible on hover/focus, always
+    visible on touch devices); the detail panel gets a **加入对比 / Compare**
+    toggle. Adding a third style is refused with a toast; the selection persists
+    across search and category changes.
+  - **开始对比 / Compare** opens a two-column view in the right panel: preview,
+    name, category badge, description and a color palette parsed from the style's
+    `DESIGN.md` (reusing the existing `/design-style-picker/content` and
+    `/preview` routes; no new endpoint). Actions: swap, replace (then click a
+    card, `Esc` cancels), remove, clear, back to details.
+  - Removing one style while in the compare view falls back to the remaining
+    style's detail; clearing from the tray keeps the current single-style detail.
+  - Responsive: columns stack below 520px, cards keep their S1 detail actions and
+    the page remains keyboard operable with `aria-pressed` / `aria-label` states.
 - Documentation: record compatibility with the latest DSH `0.4.0-rc.2`
   (DSH NEXT 2.0.32-next). `engines.dsh` is unchanged
   (`^0.3.0-rc.3 || ^0.4.0-rc.1`), which already covers `0.4.0-rc.2` and later

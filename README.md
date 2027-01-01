@@ -25,6 +25,13 @@ style's `DESIGN.md` tokens. It is a style preview, not a screenshot of the DSH U
 - **134 styles, 12 categories** — the style list (name, slug, description, category)
   is embedded in the client module, so browsing and filtering need no network.
 - **Search** — filter by style name, slug, description or category name.
+- **Side-by-side compare** — put up to two styles into the compare tray (the `+`
+  toggle on each card or **加入对比** in the detail panel), then press
+  **开始对比**. The right panel shows both previews, category badges, descriptions
+  and color palettes parsed from each `DESIGN.md` side by side; swap positions,
+  replace a slot, remove one style, clear both or go back to the detail view.
+  The selection survives searching and switching categories, and the two columns
+  stack automatically on narrow windows.
 - **Style preview** — click a card to open its detail panel with a generated SVG
   preview (palette, typography, buttons and a component sample) served by a local
   Host route `/design-style-picker/preview?slug=<slug>`. The route requires an
@@ -80,7 +87,12 @@ sidebar items.
    assistant. **复制链接 / Copy link** copies the upstream raw URL, and
    **下载 DESIGN.md / Download** saves the bundled file. (Wording adapts to the UI
    language; the English download label is "Download".)
-5. Paste the prompt into your AI assistant, put the `DESIGN.md` in your project
+5. To compare two styles, click the `+` toggle on a card (or **加入对比** in the
+   detail panel) for each one, then press **开始对比**. In the compare view use
+   **交换位置 / Swap**, **替换 / Replace** (then click a card), **移除 / Remove**,
+   **清空对比 / Clear** or **返回详情 / Back to details**; **Esc** cancels a pending
+   replace.
+6. Paste the prompt into your AI assistant, put the `DESIGN.md` in your project
    root, or use the raw link — all three routes apply the same style.
 
 ## Files
