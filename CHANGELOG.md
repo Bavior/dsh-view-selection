@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (planned 1.1.0) — S1: offline DESIGN.md, copy & prompt
+## 1.1.0 — 2027-01-01
 
 - Bundle all 134 upstream `DESIGN.md` files under `design-md/<slug>/DESIGN.md`
   (verbatim copies, 4,075,316 bytes) next to the existing `previews/`.
