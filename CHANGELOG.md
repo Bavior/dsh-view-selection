@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Documentation: record compatibility with the latest DSH `0.4.0-rc.2`
+  (DSH NEXT 2.0.32-next). `engines.dsh` is unchanged
+  (`^0.3.0-rc.3 || ^0.4.0-rc.1`), which already covers `0.4.0-rc.2` and later
+  0.4.x stable releases. No runtime code changed.
+
 ## 1.1.0 — 2027-01-01
 
 - Bundle all 134 upstream `DESIGN.md` files under `design-md/<slug>/DESIGN.md`
