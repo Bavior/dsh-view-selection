@@ -3,15 +3,18 @@
 A DeepSeek Harness (DSH) UI plugin that adds a **Design Style Picker** page to the
 left sidebar. Browse all **134 design styles** from
 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md),
-view a preview of each style, and read, copy or download the matching `DESIGN.md`
-(bundled offline, together with a ready-to-paste AI prompt).
+view a preview of each style, filter by theme / mood / scenario tags in the
+Chinese UI, compare two styles side by side, and read, copy or download the
+matching `DESIGN.md` (bundled offline, together with a ready-to-paste AI prompt).
 
-![Design Style Picker page in the DSH sidebar with the Claude style selected](assets/screenshot-1.png)
+![Design Style Picker in the DSH sidebar: Chinese search results for “后台” next to a style detail panel with Chinese summary, tags and the English original](assets/screenshot-1.png)
 
-![Design Style Picker page in the DSH sidebar with the DeepSeek style selected](assets/screenshot-2.png)
+![Design Style Picker compare view: Claude and DeepSeek side by side with previews, Chinese summaries and color palettes](assets/screenshot-2.png)
 
-*The Design Style Picker page in the DSH sidebar: browse all 134 styles on the
-left, preview a style and copy or download its `DESIGN.md` on the right.*
+*Top: the Chinese UI with Chinese summaries and tag filters — search “后台” to
+find backend-related styles, then read a style's Chinese summary, tags and
+original English description in the detail panel. Bottom: two styles compared
+side by side.*
 
 ![Anthropic style preview card](previews/anthropic.svg)
 
@@ -24,7 +27,15 @@ style's `DESIGN.md` tokens. It is a style preview, not a screenshot of the DSH U
   open the page at any time.
 - **134 styles, 12 categories** — the style list (name, slug, description, category)
   is embedded in the client module, so browsing and filtering need no network.
-- **Search** — filter by style name, slug, description or category name.
+- **Search** — filter by style name, slug, description or category name. In the
+  Chinese UI the search also matches the Chinese summary, tags, primary-color
+  label and theme, so queries like "后台", "深色" or "极简" work.
+- **Chinese summaries and tags** — the Chinese UI shows a short Chinese summary
+  for each style (the original English description stays in the tooltip and in
+  the detail panel under "英文原文") plus theme (浅色 / 深色 / 双主题), mood and
+  scenario tags. The tag bar filters by 明暗 / 气质 / 场景 and combines with the
+  category and search filters. The data lives in `catalog.zh.json`, served by the
+  local Host route `/design-style-picker/catalog-zh`; the English UI is unchanged.
 - **Side-by-side compare** — put up to two styles into the compare tray (the `+`
   toggle on each card or **加入对比** in the detail panel), then press
   **开始对比**. The right panel shows both previews, category badges, descriptions
@@ -79,9 +90,12 @@ sidebar items.
 ## Usage
 
 1. Click the palette icon **设计风格挑选器 / Design Style Picker** in the left sidebar.
-2. Narrow the list with the category tabs or the search field.
+2. Narrow the list with the category tabs or the search field. In the Chinese UI
+   the tag bar (明暗 / 气质 / 场景) also filters the list, and search matches
+   tags and Chinese summaries.
 3. Click a style card. The right-hand detail panel shows its name, slug, category,
-   description and preview image.
+   description (Chinese summary plus the original English description in the zh
+   UI) and preview image.
 4. Click **复制正文 / Copy DESIGN.md** to copy the full file, or
    **复制给 AI 的指令 / Copy AI prompt** to copy it with an instruction for your AI
    assistant. **复制链接 / Copy link** copies the upstream raw URL, and
@@ -100,7 +114,8 @@ sidebar items.
 | Path | Purpose |
 | --- | --- |
 | `client.js` | Browser-side module: registers the main page and sidebar entry, embeds the 134 style records, styles and interaction logic. |
-| `index.js` | Host-side module: registers the read-only `/design-style-picker/preview` route serving `previews/<slug>.svg` and the `/design-style-picker/content` route serving `design-md/<slug>/DESIGN.md`. |
+| `index.js` | Host-side module: registers the read-only `/design-style-picker/preview` route serving `previews/<slug>.svg`, the `/design-style-picker/content` route serving `design-md/<slug>/DESIGN.md`, and the `/design-style-picker/catalog-zh` route serving `catalog.zh.json`. |
+| `catalog.zh.json` | Project-authored Chinese summaries and tags (theme / mood / scenario / primary-color label) keyed by style slug, used only by the Chinese UI. |
 | `previews/` | 134 SVG style preview cards generated from each style's `DESIGN.md` tokens. |
 | `design-md/` | All 134 upstream `DESIGN.md` files (`design-md/<slug>/DESIGN.md`), bundled for offline copy and download. |
 | `cordis.patch.yml` | Bundle row inserted for this plugin (`dsh-view-selection:design-style-picker`). |
@@ -125,6 +140,10 @@ sidebar items.
   colors / typography / radius tokens. A few upstream styles have no
   machine-readable front matter; those use best-effort fallbacks. Previews are
   not pixel-accurate screenshots of the original websites.
+- `catalog.zh.json` (Chinese summaries, mood / scenario tags, primary-color
+  labels) is authored by this project as a convenience for Chinese users; it is
+  not upstream data. Original English descriptions remain visible in the detail
+  panel.
 - No analytics, telemetry or background requests.
 
 ## License
