@@ -211,7 +211,7 @@ window.__ModuleLoader__.load({
       en: {
         'panel.label': 'Design Style Picker',
         'title': 'Design Style Picker',
-        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, or download the file.',
+        'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, download the file, or compare two styles side by side.',
         'searchPlaceholder': 'Search styles, slugs, or traits…',
         'searchLabel': 'Search design styles',
         'clearSearch': 'Clear search',
@@ -276,7 +276,7 @@ window.__ModuleLoader__.load({
       zh: {
         'panel.label': '设计风格挑选器',
         'title': '设计风格挑选器',
-        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，也可下载文件。',
+        'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，下载文件，或把两个风格并排对比。',
         'searchPlaceholder': '搜索风格、slug 或特征…',
         'searchLabel': '搜索设计风格',
         'clearSearch': '清除搜索',
