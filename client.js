@@ -624,7 +624,7 @@ window.__ModuleLoader__.load({
 .dsp-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1; }
 .dsp-eyebrow-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--dsp-accent); transform: rotate(45deg); }
 .dsp-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
-.dsp-sub { margin: 7px 0 0; max-width: 66ch; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; }
+.dsp-sub { margin: 7px 0 0; max-width: none; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dsp-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-width: 0; }
 .dsp-search { position: relative; flex: 0 1 290px; min-width: 210px; }
 .dsp-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; color: var(--dsp-faint); pointer-events: none; }
@@ -1128,7 +1128,7 @@ window.__ModuleLoader__.load({
               'awesome-design-md'
             ),
             h('h1', { className: 'dsp-title' }, t('title')),
-            h('p', { className: 'dsp-sub' }, t('subtitle', { count: STYLE_LIST.length }))
+            h('p', { className: 'dsp-sub', title: t('subtitle', { count: STYLE_LIST.length }) }, t('subtitle', { count: STYLE_LIST.length }))
           ),
         ),
         h('div', { className: 'dsp-toolbar' },
