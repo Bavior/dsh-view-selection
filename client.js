@@ -737,7 +737,8 @@ window.__ModuleLoader__.load({
 .dsp-palette { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .dsp-palette-label { margin-right: 2px; color: var(--dsp-faint); font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .dsp-palette-swatch { flex: none; width: 16px; height: 16px; border: 1px solid var(--dsp-line-strong); border-radius: 50%; }
-.dsp-compare-actions { display: flex; gap: 6px; margin-top: 2px; }
+.dsp-compare-foot { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+.dsp-compare-actions { display: flex; gap: 6px; margin-top: 0; }
 .dsp-compare-actions .dsp-btn { flex: 1 1 0; min-width: 0; height: 30px; padding: 0 6px; font-size: 11.5px; }
 .dsp-compare-placeholder { display: flex; align-items: center; justify-content: center; min-height: 160px; padding: 12px; border: 1px dashed var(--dsp-line-strong); border-radius: 12px; color: var(--dsp-muted); font-size: 11.5px; line-height: 1.5; text-align: center; }
 @media (hover: none) {
@@ -1269,22 +1270,24 @@ window.__ModuleLoader__.load({
                     h('span', { className: 'dsp-cat-badge' }, categoryLabel(cat, language))
                   ),
                   h('p', { className: 'dsp-compare-desc' }, style.description),
-                  palette.length > 0
-                    ? h('div', { className: 'dsp-palette', role: 'img', 'aria-label': t('comparePaletteLabel', { name: style.name }) },
-                        h('span', { className: 'dsp-palette-label', 'aria-hidden': true }, t('comparePalette')),
-                        palette.map(function renderSwatch(item, swatchIndex) {
-                          return h('span', {
-                            key: item.hex + '-' + swatchIndex,
-                            className: 'dsp-palette-swatch',
-                            style: { background: item.hex },
-                            title: (item.key ? item.key + ' ' : '') + item.hex,
-                          });
-                        })
-                      )
-                    : null,
-                  h('div', { className: 'dsp-compare-actions' },
-                    h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareReplaceLabel', { name: style.name }), onClick: function replaceThis() { startReplace(index); } }, t('compareReplace')),
-                    h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareRemoveLabel', { name: style.name }), onClick: function removeThis() { removeFromCompare(style.slug); } }, t('compareRemoveButton'))
+                  h('div', { className: 'dsp-compare-foot' },
+                    palette.length > 0
+                      ? h('div', { className: 'dsp-palette', role: 'img', 'aria-label': t('comparePaletteLabel', { name: style.name }) },
+                          h('span', { className: 'dsp-palette-label', 'aria-hidden': true }, t('comparePalette')),
+                          palette.map(function renderSwatch(item, swatchIndex) {
+                            return h('span', {
+                              key: item.hex + '-' + swatchIndex,
+                              className: 'dsp-palette-swatch',
+                              style: { background: item.hex },
+                              title: (item.key ? item.key + ' ' : '') + item.hex,
+                            });
+                          })
+                        )
+                      : null,
+                    h('div', { className: 'dsp-compare-actions' },
+                      h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareReplaceLabel', { name: style.name }), onClick: function replaceThis() { startReplace(index); } }, t('compareReplace')),
+                      h('button', { type: 'button', className: 'dsp-btn', 'aria-label': t('compareRemoveLabel', { name: style.name }), onClick: function removeThis() { removeFromCompare(style.slug); } }, t('compareRemoveButton'))
+                    )
                   )
                 );
               })
