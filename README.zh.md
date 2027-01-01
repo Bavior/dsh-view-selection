@@ -6,7 +6,7 @@
 并排对比两个风格，并阅读、复制或下载对应的 `DESIGN.md`
 （文件随插件离线内置，另提供可直接发给 AI 的指令）。
 
-![DSH 侧边栏中的设计风格页面：搜索「后台」并打开详情，显示中文简介、标签与英文原文](assets/screenshot-1.png)
+![DSH 侧边栏中的设计风格页面：选中 Claude 风格并打开详情，显示预览图、中文简介、标签与英文原文](assets/screenshot-1.png)
 
 ![设计风格对比视图：Claude 与 DeepSeek 并排显示预览图、中文简介与色板](assets/screenshot-2.png)
 

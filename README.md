@@ -7,7 +7,7 @@ view a preview of each style, filter by theme / mood / scenario tags in the
 Chinese UI, compare two styles side by side, and read, copy or download the
 matching `DESIGN.md` (bundled offline, together with a ready-to-paste AI prompt).
 
-![Design Style in the DSH sidebar: Chinese search results for “后台” next to a style detail panel with Chinese summary, tags and the English original](assets/screenshot-1.png)
+![Design Style page in the DSH sidebar: the Claude style selected, with preview, Chinese summary, tags and the English original](assets/screenshot-1.png)
 
 ![Design Style compare view: Claude and DeepSeek side by side with previews, Chinese summaries and color palettes](assets/screenshot-2.png)
 
