@@ -3,7 +3,8 @@
 A DeepSeek Harness (DSH) UI plugin that adds a **Design Style Picker** page to the
 left sidebar. Browse all **134 design styles** from
 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md),
-view a preview of each style, and copy or download the matching `DESIGN.md`.
+view a preview of each style, and read, copy or download the matching `DESIGN.md`
+(bundled offline, together with a ready-to-paste AI prompt).
 
 ![Design Style Picker page in the DSH sidebar with the Anthropic style selected](assets/screenshot-1.png)
 
@@ -28,8 +29,19 @@ style's `DESIGN.md` tokens. It is a style preview, not a screenshot of the DSH U
   preview (palette, typography, buttons and a component sample) served by a local
   Host route `/design-style-picker/preview?slug=<slug>`. The route requires an
   authenticated DSH session and only accepts known slugs.
-- **Copy link / Download DESIGN.md** — copy the upstream raw GitHub URL, or fetch
-  that file directly and save it to your computer.
+- **Bundled offline DESIGN.md** — all 134 upstream `DESIGN.md` files ship with the
+  plugin under `design-md/<slug>/DESIGN.md` and are served by the local Host route
+  `/design-style-picker/content?slug=<slug>` (same auth and slug rules as preview).
+  Copying and downloading need no network.
+- **Copy DESIGN.md / Copy AI prompt** — copy the full checked-in `DESIGN.md`, or the
+  same file wrapped in a ready-to-paste instruction (in the page's language) that
+  asks an AI assistant to apply the style. The original raw GitHub link is still
+  shown in the detail panel.
+- **Download DESIGN.md** — saves the bundled file directly (no dependency on
+  `raw.githubusercontent.com`). If an older Host half lacks the content route, the
+  page falls back to the upstream raw file.
+- **Clear feedback** — toasts confirm every copy action; when clipboard access is
+  blocked, a manual-copy dialog opens with the full text selected.
 - **No hidden state** — the page does not read or modify project files and keeps
   no "current style" setting.
 
@@ -61,18 +73,22 @@ sidebar items.
 2. Narrow the list with the category tabs or the search field.
 3. Click a style card. The right-hand detail panel shows its name, slug, category,
    description and preview image.
-4. Click **复制链接 / Copy link** to copy the raw `DESIGN.md` URL, or
-   **下载 DESIGN.md / Download DESIGN.md** to save the file.
-5. Put the downloaded `DESIGN.md` in your project root (or paste the raw URL to
-   your AI assistant) to have that design style applied.
+4. Click **复制正文 / Copy DESIGN.md** to copy the full file, or
+   **复制给 AI 的指令 / Copy AI prompt** to copy it with an instruction for your AI
+   assistant. **复制链接 / Copy link** copies the upstream raw URL, and
+   **下载 DESIGN.md / Download** saves the bundled file. (Wording adapts to the UI
+   language; the English download label is "Download".)
+5. Paste the prompt into your AI assistant, put the `DESIGN.md` in your project
+   root, or use the raw link — all three routes apply the same style.
 
 ## Files
 
 | Path | Purpose |
 | --- | --- |
 | `client.js` | Browser-side module: registers the main page and sidebar entry, embeds the 134 style records, styles and interaction logic. |
-| `index.js` | Host-side module: registers the read-only `/design-style-picker/preview` route serving `previews/<slug>.svg`. |
+| `index.js` | Host-side module: registers the read-only `/design-style-picker/preview` route serving `previews/<slug>.svg` and the `/design-style-picker/content` route serving `design-md/<slug>/DESIGN.md`. |
 | `previews/` | 134 SVG style preview cards generated from each style's `DESIGN.md` tokens. |
+| `design-md/` | All 134 upstream `DESIGN.md` files (`design-md/<slug>/DESIGN.md`), bundled for offline copy and download. |
 | `cordis.patch.yml` | Bundle row inserted for this plugin (`dsh-view-selection:design-style-picker`). |
 | `locale/` | Page title and description resources (English / Chinese). |
 | `icon.svg`, `assets/icon-180.png` | Plugin and storefront icons. |
@@ -84,11 +100,13 @@ sidebar items.
   used to draw the previews come from
   [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
   (MIT, Copyright (c) 2026 VoltAgent). See [NOTICE.md](NOTICE.md).
-- The plugin does **not** bundle the upstream `DESIGN.md` files. Downloading
-  fetches `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`
-  from your browser at the moment you click **Download**.
-- If `raw.githubusercontent.com` is blocked by your network, the direct download
-  shows an error and you can still copy the link and open it via another route.
+- The plugin **bundles** all 134 upstream `DESIGN.md` files (copied verbatim from
+  `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`)
+  under `design-md/<slug>/DESIGN.md`. Copying and downloading read the bundled copy;
+  the upstream raw URL remains available for reference.
+- Only the "Copy link" action and the compatibility fallback touch the network: if
+  an older Host half does not expose the content route, content requests fall back
+  to `raw.githubusercontent.com`. A failed fallback shows a readable error toast.
 - Preview cards are generated illustrations built from each `DESIGN.md`'s
   colors / typography / radius tokens. A few upstream styles have no
   machine-readable front matter; those use best-effort fallbacks. Previews are

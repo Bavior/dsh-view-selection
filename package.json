@@ -37,6 +37,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "previews",
+    "design-md",
     "icon.svg",
     "assets",
     "README.md",
