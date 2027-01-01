@@ -1,15 +1,15 @@
-# Design Style Picker · `dsh-view-selection`
+# Design Style · `dsh-view-selection`
 
-A DeepSeek Harness (DSH) UI plugin that adds a **Design Style Picker** page to the
+A DeepSeek Harness (DSH) UI plugin that adds a **Design Style** page to the
 left sidebar. Browse all **134 design styles** from
 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md),
 view a preview of each style, filter by theme / mood / scenario tags in the
 Chinese UI, compare two styles side by side, and read, copy or download the
 matching `DESIGN.md` (bundled offline, together with a ready-to-paste AI prompt).
 
-![Design Style Picker in the DSH sidebar: Chinese search results for “后台” next to a style detail panel with Chinese summary, tags and the English original](assets/screenshot-1.png)
+![Design Style in the DSH sidebar: Chinese search results for “后台” next to a style detail panel with Chinese summary, tags and the English original](assets/screenshot-1.png)
 
-![Design Style Picker compare view: Claude and DeepSeek side by side with previews, Chinese summaries and color palettes](assets/screenshot-2.png)
+![Design Style compare view: Claude and DeepSeek side by side with previews, Chinese summaries and color palettes](assets/screenshot-2.png)
 
 *Top: the Chinese UI with Chinese summaries and tag filters — search “后台” to
 find backend-related styles, then read a style's Chinese summary, tags and
@@ -23,7 +23,7 @@ style's `DESIGN.md` tokens. It is a style preview, not a screenshot of the DSH U
 
 ## Features
 
-- **Sidebar entry** — click the palette icon "设计风格挑选器 / Design Style Picker" to
+- **Sidebar entry** — click the palette icon "设计风格 / Design Style" to
   open the page at any time.
 - **134 styles, 12 categories** — the style list (name, slug, description, category)
   is embedded in the client module, so browsing and filtering need no network.
@@ -89,7 +89,7 @@ sidebar items.
 
 ## Usage
 
-1. Click the palette icon **设计风格挑选器 / Design Style Picker** in the left sidebar.
+1. Click the palette icon **设计风格 / Design Style** in the left sidebar.
 2. Narrow the list with the category tabs or the search field. In the Chinese UI
    the tag bar (明暗 / 气质 / 场景) also filters the list, and search matches
    tags and Chinese summaries.

@@ -13,7 +13,7 @@ The `DESIGN.md` files themselves are not redistributed in this package. The
 "Copy link" and "Download DESIGN.md" actions point at the upstream repository
 and fetch the file at runtime.
 
-"Design Style Picker" is an independent community plugin. It is not affiliated
+"Design Style" is an independent community plugin. It is not affiliated
 with or endorsed by VoltAgent.
 
 ### Upstream license

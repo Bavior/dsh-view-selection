@@ -1,14 +1,14 @@
-# 设计风格挑选器 · `dsh-view-selection`
+# 设计风格 · `dsh-view-selection`
 
-一个 DeepSeek Harness（DSH）界面插件：在左侧边栏增加一个「设计风格挑选器」页面，
+一个 DeepSeek Harness（DSH）界面插件：在左侧边栏增加一个「设计风格」页面，
 可浏览 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
 的全部 **134 个设计风格**，查看每个风格的预览图，在中文界面按明暗 / 气质 / 场景标签筛选，
 并排对比两个风格，并阅读、复制或下载对应的 `DESIGN.md`
 （文件随插件离线内置，另提供可直接发给 AI 的指令）。
 
-![DSH 侧边栏中的设计风格挑选器页面：搜索「后台」并打开详情，显示中文简介、标签与英文原文](assets/screenshot-1.png)
+![DSH 侧边栏中的设计风格页面：搜索「后台」并打开详情，显示中文简介、标签与英文原文](assets/screenshot-1.png)
 
-![设计风格挑选器对比视图：Claude 与 DeepSeek 并排显示预览图、中文简介与色板](assets/screenshot-2.png)
+![设计风格对比视图：Claude 与 DeepSeek 并排显示预览图、中文简介与色板](assets/screenshot-2.png)
 
 *上图：中文界面按标签筛选、搜索「后台」，右侧详情显示中文简介、标签与英文原文。
 下图：Claude 与 DeepSeek 并排对比。*
@@ -20,7 +20,7 @@
 
 ## 功能
 
-- **侧边栏入口** — 点击调色盘图标「设计风格挑选器 / Design Style Picker」即可随时打开。
+- **侧边栏入口** — 点击调色盘图标「设计风格 / Design Style」即可随时打开。
 - **134 个风格、12 个分类** — 风格列表（名称、slug、简介、分类）内嵌在客户端模块中，
   浏览和筛选无需联网。
 - **搜索** — 按风格名称、slug、简介或分类名实时过滤；中文界面还会匹配中文简介、标签、
@@ -71,7 +71,7 @@ GitHub 地址（仓库的 `package.json` 声明了 `dsh.bundle`，并附带 `cor
 
 ## 使用步骤
 
-1. 在左侧边栏点击调色盘图标「设计风格挑选器 / Design Style Picker」。
+1. 在左侧边栏点击调色盘图标「设计风格 / Design Style」。
 2. 用分类标签或搜索框缩小范围；中文界面还可点「明暗 / 气质 / 场景」标签筛选，搜索会同时
    匹配中文简介与标签。
 3. 点击一张风格卡片，右侧详情面板会显示名称、slug、分类、简介（中文界面为中文简介 + 英文原文）

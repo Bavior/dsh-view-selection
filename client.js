@@ -210,8 +210,8 @@ window.__ModuleLoader__.load({
 
     const DICT = {
       en: {
-        'panel.label': 'Design Style Picker',
-        'title': 'Design Style Picker',
+        'panel.label': 'Design Style',
+        'title': 'Design Style',
         'subtitle': 'All {count} design styles from VoltAgent/awesome-design-md. Browse by category, search, read the bundled DESIGN.md, copy it or an AI prompt, download the file, or compare two styles side by side.',
         'searchPlaceholder': 'Search styles, slugs, or traits…',
         'searchLabel': 'Search design styles',
@@ -284,8 +284,8 @@ window.__ModuleLoader__.load({
         'toast.compareFull': 'You can compare up to 2 styles. Remove one first.',
       },
       zh: {
-        'panel.label': '设计风格挑选器',
-        'title': '设计风格挑选器',
+        'panel.label': '设计风格',
+        'title': '设计风格',
         'subtitle': 'VoltAgent/awesome-design-md 的全部 {count} 个设计风格，按分类浏览、搜索，内置离线 DESIGN.md，可复制正文或给 AI 的指令，下载文件，或把两个风格并排对比。',
         'searchPlaceholder': '搜索风格、标签或特征…',
         'searchLabel': '搜索设计风格',
@@ -638,14 +638,17 @@ window.__ModuleLoader__.load({
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-.dsp-header { flex: none; padding: 22px 30px 14px; border-bottom: 1px solid var(--dsp-line); background: linear-gradient(180deg, color-mix(in srgb, var(--dsp-panel-2) 42%, transparent), transparent 78%); }
+.dsp-header { flex: none; padding: 20px 30px 16px; border-bottom: 1px solid var(--dsp-line); background: linear-gradient(180deg, color-mix(in srgb, var(--dsp-panel-2) 42%, transparent), transparent 78%); }
 .dsp-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .dsp-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1; }
 .dsp-eyebrow-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--dsp-accent); transform: rotate(45deg); }
 .dsp-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
 .dsp-sub { margin: 7px 0 0; max-width: none; color: var(--dsp-muted); font-size: 12.5px; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dsp-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-width: 0; }
-.dsp-search { position: relative; flex: 0 1 290px; min-width: 210px; }
+.dsp-toolbar { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--dsp-line); border-radius: 14px; background: var(--dsp-panel); min-width: 0; }
+.dsp-filters { display: flex; flex-direction: column; gap: 5px; padding-top: 10px; border-top: 1px solid var(--dsp-line); min-width: 0; }
+.dsp-filter-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.dsp-filter-label { flex: none; width: 52px; padding-top: 6px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; white-space: nowrap; }
+.dsp-search { position: relative; flex: none; width: 100%; max-width: 340px; min-width: 0; }
 .dsp-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; color: var(--dsp-faint); pointer-events: none; }
 .dsp-search input { width: 100%; height: 34px; padding: 0 32px 0 33px; border: 1px solid var(--dsp-line); border-radius: 9px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; font-size: 12.5px; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
 .dsp-search input::-webkit-search-cancel-button { display: none; }
@@ -654,29 +657,29 @@ window.__ModuleLoader__.load({
 .dsp-search input::placeholder { color: var(--dsp-faint); }
 .dsp-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--dsp-faint); cursor: pointer; }
 .dsp-clear:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
-.dsp-cats { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: thin; }
-.dsp-cat { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dsp-muted); font: inherit; font-size: 12px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.dsp-cats { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 5px; flex: 1 1 auto; min-width: 0; padding: 0; }
+.dsp-cat { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dsp-muted); font: inherit; font-size: 12px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .dsp-cat:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
 .dsp-cat.is-active { border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); color: var(--dsp-fg); font-weight: 600; }
 .dsp-cat-count { font-size: 10.5px; font-weight: 500; color: var(--dsp-faint); font-variant-numeric: tabular-nums; }
 .dsp-cat.is-active .dsp-cat-count { color: var(--dsp-muted); }
-.dsp-tagbar { display: flex; align-items: center; gap: 0; margin-top: 8px; padding: 2px 2px 4px; overflow-x: auto; scrollbar-width: thin; }
-.dsp-tag-group { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; border-left: 1px solid var(--dsp-line); }
-.dsp-tag-group:first-child { padding-left: 2px; border-left: 0; }
-.dsp-tag-label { flex: none; margin-right: 2px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+.dsp-tagbar { display: flex; flex-direction: column; gap: 2px; margin-top: 0; padding: 0; min-width: 0; }
+.dsp-tag-group { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 0; border-left: 0; min-width: 0; }
+.dsp-tag-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; flex: 1 1 auto; min-width: 0; }
+.dsp-tag-label { flex: none; width: 52px; padding-top: 5px; color: var(--dsp-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; white-space: nowrap; }
 .dsp-tag-chip { flex: none; height: 24px; padding: 0 9px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dsp-muted); font: inherit; font-size: 11.5px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .dsp-tag-chip:hover { background: var(--dsp-hover); color: var(--dsp-fg); }
 .dsp-tag-chip.is-active { border-color: var(--dsp-accent-line); background: var(--dsp-accent-soft); color: var(--dsp-fg); font-weight: 600; }
-.dsp-content { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 22px; padding: 16px 30px 24px; }
+.dsp-content { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 22px; padding: 18px 30px 24px; }
 .dsp-list { min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 8px; padding-bottom: 8px; scrollbar-gutter: stable; overscroll-behavior: contain; }
-.dsp-result-note { margin: 0 0 12px; color: var(--dsp-muted); font-size: 12px; }
-.dsp-group { margin-bottom: 22px; }
+.dsp-result-note { display: inline-flex; align-items: center; margin: 0 0 14px; padding: 5px 10px; border: 1px solid var(--dsp-line); border-radius: 999px; background: var(--dsp-panel); color: var(--dsp-muted); font-size: 11.5px; line-height: 1.3; }
+.dsp-group { margin-bottom: 20px; }
 .dsp-group:last-child { margin-bottom: 0; }
-.dsp-group-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 4px 0 9px; background: var(--dsp-bg); }
+.dsp-group-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 2px 0 8px; background: var(--dsp-bg); }
 .dsp-group-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.3; }
 .dsp-group-count { color: var(--dsp-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
 .dsp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 10px; }
-.dsp-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 102px; padding: 12px 13px 11px; border: 1px solid var(--dsp-line); border-radius: 12px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; text-align: left; cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+.dsp-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-height: 104px; padding: 13px 14px 12px; border: 1px solid var(--dsp-line); border-radius: 12px; background: var(--dsp-panel); color: var(--dsp-fg); font: inherit; text-align: left; cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
 .dsp-card:hover { transform: translateY(-1px); border-color: var(--dsp-line-strong); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
 .dsp-card:active { transform: translateY(0); }
 .dsp-card:focus-visible { outline: 2px solid var(--dsp-accent); outline-offset: 2px; }
@@ -685,7 +688,7 @@ window.__ModuleLoader__.load({
 .dsp-card-name { max-width: 100%; color: var(--dsp-fg); font-size: 13.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
 .dsp-card-slug { max-width: 100%; color: var(--dsp-faint); font-family: var(--ds-font-family-code, ui-monospace, "SF Mono", Consolas, monospace); font-size: 10.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .dsp-card-desc { margin-top: 4px; color: var(--dsp-muted); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dsp-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.dsp-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 .dsp-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--dsp-line); border-radius: 999px; background: var(--dsp-panel-2); color: var(--dsp-muted); font-size: 10px; line-height: 1; white-space: nowrap; }
 .dsp-card-wrap { position: relative; display: flex; }
 .dsp-card-wrap .dsp-card { flex: 1 1 auto; height: 100%; }
@@ -776,19 +779,18 @@ window.__ModuleLoader__.load({
   .dsp-card-compare { opacity: 1; }
 }
 @media (max-width: 1040px) {
-  .dsp-header { padding: 20px 22px 12px; }
-  .dsp-content { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 14px 22px 20px; }
-  .dsp-toolbar { flex-wrap: wrap; row-gap: 8px; }
-  .dsp-search { flex-basis: 260px; }
-  .dsp-cats { flex-basis: 100%; order: 3; }
+  .dsp-header { padding: 18px 22px 14px; }
+  .dsp-content { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 16px 22px 20px; }
+  .dsp-search { max-width: 100%; }
   .dsp-compare-bar { padding: 10px 22px; }
 }
 @media (max-width: 880px) {
   .dsp-root { height: auto; min-height: 100%; overflow: visible; }
-  .dsp-header { padding: 18px 18px 12px; }
+  .dsp-header { padding: 16px 18px 12px; }
   .dsp-title-row { flex-direction: column; align-items: stretch; gap: 10px; }
   .dsp-title { font-size: 20px; }
-  .dsp-search { flex: 1 1 100%; min-width: 0; }
+  .dsp-toolbar { padding: 10px 12px; }
+  .dsp-search { max-width: none; }
   .dsp-content { display: flex; flex-direction: column; gap: 16px; padding: 14px 18px 28px; }
   .dsp-list { overflow: visible; padding-right: 0; }
   .dsp-detail { order: -1; overflow: visible; }
@@ -1195,42 +1197,48 @@ window.__ModuleLoader__.load({
       const zhTagbar = zhStyles ? h('div', { className: 'dsp-tagbar', role: 'group', 'aria-label': t('tagsLabel') },
         h('div', { className: 'dsp-tag-group', role: 'group', 'aria-label': t('tagGroupTheme') },
           h('span', { className: 'dsp-tag-label' }, t('tagGroupTheme')),
-          [{ key: 'all', label: t('all') }, { key: 'light', label: t('themeLight') }, { key: 'dark', label: t('themeDark') }, { key: 'both', label: t('themeBoth') }].map(function renderThemeChip(option) {
-            const active = tagTheme === option.key;
-            return h('button', {
-              key: 'theme-' + option.key,
-              type: 'button',
-              className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
-              'aria-pressed': active,
-              onClick: function pickTheme() { setTagTheme(option.key); },
-            }, option.label);
-          })
+          h('div', { className: 'dsp-tag-chips' },
+            [{ key: 'all', label: t('all') }, { key: 'light', label: t('themeLight') }, { key: 'dark', label: t('themeDark') }, { key: 'both', label: t('themeBoth') }].map(function renderThemeChip(option) {
+              const active = tagTheme === option.key;
+              return h('button', {
+                key: 'theme-' + option.key,
+                type: 'button',
+                className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
+                'aria-pressed': active,
+                onClick: function pickTheme() { setTagTheme(option.key); },
+              }, option.label);
+            })
+          )
         ),
         h('div', { className: 'dsp-tag-group', role: 'group', 'aria-label': t('tagGroupMood') },
           h('span', { className: 'dsp-tag-label' }, t('tagGroupMood')),
-          [{ key: 'all', label: t('all') }].concat((zhCatalog.moods || []).map(function moodOption(value) { return { key: value, label: value }; })).map(function renderMoodChip(option) {
-            const active = tagMood === option.key;
-            return h('button', {
-              key: 'mood-' + option.key,
-              type: 'button',
-              className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
-              'aria-pressed': active,
-              onClick: function pickMood() { setTagMood(option.key); },
-            }, option.label);
-          })
+          h('div', { className: 'dsp-tag-chips' },
+            [{ key: 'all', label: t('all') }].concat((zhCatalog.moods || []).map(function moodOption(value) { return { key: value, label: value }; })).map(function renderMoodChip(option) {
+              const active = tagMood === option.key;
+              return h('button', {
+                key: 'mood-' + option.key,
+                type: 'button',
+                className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
+                'aria-pressed': active,
+                onClick: function pickMood() { setTagMood(option.key); },
+              }, option.label);
+            })
+          )
         ),
         h('div', { className: 'dsp-tag-group', role: 'group', 'aria-label': t('tagGroupScene') },
           h('span', { className: 'dsp-tag-label' }, t('tagGroupScene')),
-          [{ key: 'all', label: t('all') }].concat((zhCatalog.scenes || []).map(function sceneOption(value) { return { key: value, label: value }; })).map(function renderSceneChip(option) {
-            const active = tagScene === option.key;
-            return h('button', {
-              key: 'scene-' + option.key,
-              type: 'button',
-              className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
-              'aria-pressed': active,
-              onClick: function pickScene() { setTagScene(option.key); },
-            }, option.label);
-          })
+          h('div', { className: 'dsp-tag-chips' },
+            [{ key: 'all', label: t('all') }].concat((zhCatalog.scenes || []).map(function sceneOption(value) { return { key: value, label: value }; })).map(function renderSceneChip(option) {
+              const active = tagScene === option.key;
+              return h('button', {
+                key: 'scene-' + option.key,
+                type: 'button',
+                className: 'dsp-tag-chip' + (active ? ' is-active' : ''),
+                'aria-pressed': active,
+                onClick: function pickScene() { setTagScene(option.key); },
+              }, option.label);
+            })
+          )
         )
       ) : null;
 
@@ -1267,23 +1275,28 @@ window.__ModuleLoader__.load({
                 }, h(CloseGlyph, { size: 12 }))
               : null
           ),
-          h('div', { className: 'dsp-cats', role: 'group', 'aria-label': t('categoriesLabel') },
-            chips.map(function renderChip(chip) {
-              const active = category === chip.key;
-              return h('button', {
-                key: chip.key,
-                type: 'button',
-                className: 'dsp-cat' + (active ? ' is-active' : ''),
-                'aria-pressed': active,
-                onClick: function selectCategory() { setCategory(chip.key); },
-              },
-              h('span', null, chip.label),
-              h('span', { className: 'dsp-cat-count' }, String(chip.count))
-              );
-            })
+          h('div', { className: 'dsp-filters' },
+            h('div', { className: 'dsp-filter-row' },
+              h('span', { className: 'dsp-filter-label' }, t('categoriesLabel')),
+              h('div', { className: 'dsp-cats', role: 'group', 'aria-label': t('categoriesLabel') },
+                chips.map(function renderChip(chip) {
+                  const active = category === chip.key;
+                  return h('button', {
+                    key: chip.key,
+                    type: 'button',
+                    className: 'dsp-cat' + (active ? ' is-active' : ''),
+                    'aria-pressed': active,
+                    onClick: function selectCategory() { setCategory(chip.key); },
+                  },
+                  h('span', null, chip.label),
+                  h('span', { className: 'dsp-cat-count' }, String(chip.count))
+                  );
+                })
+              )
+            ),
+            zhTagbar
           )
-        ),
-        zhTagbar
+        )
       );
 
       const listContent = groups.length === 0

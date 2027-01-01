@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — 2027-01-01
+
+- **Visible name**: the page title, sidebar entry and locale metadata now read
+  「设计风格 / Design Style」 instead of 「设计风格挑选器 / Design Style Picker」.
+  The package name, route and panel identifiers are unchanged.
+- **Layout polish**: search, category chips and the three tag filter groups now
+  share one bordered filter panel; every filter row has a fixed-width label and
+  wraps onto new lines instead of using horizontal scrollbars. The filtered
+  result count is shown as a subtle pill; cards and group spacing were tightened
+  slightly.
+
 ## 1.2.0 — 2027-01-01
 
 - S3: **Chinese summaries, tags and tag filters**.
